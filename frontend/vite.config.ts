@@ -7,9 +7,10 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [tailwindcss(), react()],
   server: {
-    // Temporary: lets the Cloudflare quick-tunnel host through Vite's dev-server Host check
-    // so a tester can open the app via the shared tunnel link. Revert once testing is done.
-    allowedHosts: ['audio-turning-variety-sauce.trycloudflare.com'],
+    // Tawzeef-elkedseen (2026-12-08): its own dev port, so it runs next to the main Tawzeef
+    // (5173, and the 5174+ ports Vite falls back to) on the same machine.
+    port: 5185,
+    strictPort: true,
   },
   resolve: {
     alias: {
@@ -19,10 +20,9 @@ export default defineConfig({
   build: {
     // `npm run build` writes straight into the .NET API's wwwroot, so `dotnet run`
     // (after a build) serves the SPA itself — no separate Vite server needed in production.
-    // The backend lives in a sibling repo/folder (Tawzeef-Api) since the git split
-    // (2026-11-26) — this path reaches across to it, same "one process serves both" setup
-    // as before, just git-separated now.
-    outDir: path.resolve(import.meta.dirname, '../../Tawzeef-Api/src/Tawzeef.Api/wwwroot'),
+    // The backend lives in the sibling folder Tawzeef-elkedseen-Api (this copy's own backend,
+    // never the main Tawzeef-Api).
+    outDir: path.resolve(import.meta.dirname, '../../Tawzeef-elkedseen-Api/src/Tawzeef.Api/wwwroot'),
     emptyOutDir: true,
   },
 })

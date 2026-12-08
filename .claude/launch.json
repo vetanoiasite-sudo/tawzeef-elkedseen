@@ -2,16 +2,27 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "frontend",
+      "name": "elkedseen-frontend",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "frontend", "run", "dev"],
-      "port": 5173
+      "runtimeArgs": [
+        "--prefix",
+        "frontend",
+        "run",
+        "dev"
+      ],
+      "port": 5185
     },
     {
-      "name": "backend",
+      "name": "elkedseen-backend",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "../Tawzeef-Api/src/Tawzeef.Api", "--launch-profile", "http"],
-      "port": 5280
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "../Tawzeef-elkedseen-Api/src/Tawzeef.Api",
+        "--launch-profile",
+        "http"
+      ],
+      "port": 5281
     }
   ]
 }
