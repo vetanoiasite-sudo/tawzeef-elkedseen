@@ -28,7 +28,7 @@ export function CommercialAdEditForm({
   const [clickThroughUrl, setClickThroughUrl] = useState(ad.clickThroughUrl ?? '')
   const [packageId, setPackageId] = useState(ad.package?.id ?? '')
 
-  const { data: packages } = useActiveCommercialAdPackages(ad.officeId)
+  const { data: packages } = useActiveCommercialAdPackages()
   const activePackages = packages ?? []
   // Controlled select: the saved package shows as soon as the async options arrive; if it was
   // deactivated since, fall back to the first active one (the backend rejects inactive packages).

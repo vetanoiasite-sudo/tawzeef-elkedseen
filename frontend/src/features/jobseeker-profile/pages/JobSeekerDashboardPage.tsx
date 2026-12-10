@@ -40,29 +40,13 @@ export default function JobSeekerDashboardPage() {
           ) : (
             <>
               {(() => {
-                const approvedCount = offices.filter((o) => o.reviewStatus === 'Approved').length
-                if (approvedCount > 0) {
-                  return (
-                    <StatusTag
-                      domain="jobSeekerReview"
-                      value="Approved"
-                      label={t('jobSeekerProfile:approvedAtOfficesCount', {
-                        count: approvedCount,
-                        defaultValue: `معتمد في ${approvedCount} مكتب`,
-                      })}
-                    />
-                  )
-                }
-                // Otherwise show whichever real status is most "active" — Submitted/UnderReview
-                // before Rejected/Suspended before Draft before NotSubmitted — never a fake
-                // hardcoded status that doesn't match what's actually stored.
-                const priority = ['Submitted', 'UnderReview', 'Rejected', 'Suspended', 'Draft', 'NotSubmitted']
-                const best = priority.find((status) => offices.some((o) => o.reviewStatus === status))
+                // El-Kedseen (2026-12-10): one office — its status, as stored.
+                const status = offices[0]?.reviewStatus ?? 'NotSubmitted'
                 const label =
-                  best === 'NotSubmitted' || !best
-                    ? t('jobSeekerProfile:officeNotSubmitted', { defaultValue: 'لم يتقدم' })
-                    : t(`jobSeekerProfile:status.${best}`)
-                return <StatusTag domain="jobSeekerReview" value={best ?? 'NotSubmitted'} label={label} />
+                  status === 'NotSubmitted'
+                    ? t('jobSeekerProfile:officeNotSubmitted', { defaultValue: 'لسه متبعتش للمكتب' })
+                    : t(`jobSeekerProfile:status.${status}`)
+                return <StatusTag domain="jobSeekerReview" value={status} label={label} />
               })()}
               <Link to="/profile" className="self-start">
                 <Button variant="secondary" size="sm">

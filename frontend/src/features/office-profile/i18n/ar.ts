@@ -5,7 +5,7 @@ export const officeProfileAr = {
   backToProfile: 'رجوع لملف المكتب',
   profileSection: 'بيانات المكتب',
   platformSettingsSectionTitle: 'إعدادات المنصة',
-  platformSettingsSectionSubtitle: 'تنطبق على كل المكاتب على المنصة، مش بيانات مكتبك بس.',
+  platformSettingsSectionSubtitle: 'تنطبق على المنصة كلها، مش بيانات المكتب بس.',
   status: {
     Active: 'نشط',
     Inactive: 'غير نشط',

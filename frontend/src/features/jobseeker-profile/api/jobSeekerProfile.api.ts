@@ -5,7 +5,6 @@ import type {
   JobSeekerDocumentTypeCode,
   JobSeekerOfficeStatus,
   JobSeekerProfile,
-  SubmitJobSeekerOfficesPayload,
   UpdateDesiredCategoryPayload,
   UpdateJobSeekerProfilePayload,
 } from '../types/jobSeekerProfile.types'
@@ -33,8 +32,6 @@ export function jobSeekerProfileApiFor(subject: JobSeekerSubject) {
     },
     submitForReview: () => httpClient.post<JobSeekerProfile>(`${subject.base}/submit`),
     getMyOffices: () => httpClient.get<JobSeekerOfficeStatus[]>(`${subject.base}/offices`),
-    submitToOffices: (payload: SubmitJobSeekerOfficesPayload) =>
-      httpClient.post<JobSeekerOfficeStatus[]>(`${subject.base}/offices`, payload),
     uploadPhoto: (file: File) => {
       const form = new FormData()
       form.append('File', file)

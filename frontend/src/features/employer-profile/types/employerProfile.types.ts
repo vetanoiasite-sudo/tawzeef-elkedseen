@@ -67,11 +67,6 @@ export type EmployerProfile = {
   documents: EmployerDocument[]
 }
 
-export type SubmitEmployerOfficesPayload = {
-  officeIds: string[]
-  allOffices: boolean
-}
-
 export type UpdateEmployerProfilePayload = {
   businessActivity?: string
   address?: string

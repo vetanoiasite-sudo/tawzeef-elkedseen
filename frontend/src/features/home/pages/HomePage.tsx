@@ -85,7 +85,7 @@ function HeroSearch() {
           </span>
         </h1>
         <p className="max-w-[460px] text-[16px] leading-[26px] text-white/85 sm:text-[18px] sm:leading-[30px]">
-          منصة توظيف موثوقة من مكاتب العمل الكنسية — تصفّح وقدِّم عن طريق مكتبك.
+          منصة توظيف موثوقة من مكتب توظيف القديسين — تصفّح الوظائف وقدِّم عن طريق المكتب.
         </p>
 
         <form

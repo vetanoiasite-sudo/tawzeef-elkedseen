@@ -4,7 +4,6 @@ export const officeUserProfileAr = {
   emailLabel: 'البريد الإلكتروني',
   emailHint: 'مينفعش يتغيّر — ده نفس البريد اللي بتسجّل دخولك بيه.',
   roleLabel: 'الدور',
-  officeLabel: 'المكتب',
   role: {
     OfficeAdmin: 'مدير الخدمة',
     OfficeStaff: 'موظف مكتب',

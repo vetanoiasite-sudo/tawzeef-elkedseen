@@ -30,10 +30,3 @@ export function useUploadMyOfficeLogo() {
   })
 }
 
-export function usePublicOffice(id: string) {
-  return useQuery({
-    queryKey: officeProfileKeys.publicOffice(id),
-    queryFn: () => officeProfileApi.getPublicOffice(id),
-    enabled: id.length > 0,
-  })
-}

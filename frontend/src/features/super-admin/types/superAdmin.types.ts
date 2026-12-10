@@ -20,17 +20,6 @@ export type Office = {
   logoUrl: string | null
 }
 
-export type CreateOfficePayload = {
-  name: string
-  arName?: string
-  code: string
-  address?: string
-  governorate?: string
-  city?: string
-  phone?: string
-  email?: string
-}
-
 export type UpdateOfficePayload = {
   name: string
   arName?: string
@@ -42,10 +31,4 @@ export type UpdateOfficePayload = {
   /** PUT is a full replace — carried through unchanged so a SuperAdmin edit doesn't wipe the
    * number the office set for itself (confirmed bug 2026-12-03). */
   paymentContactPhone?: string
-}
-
-export type OfficePlatformStats = {
-  totalOfficesCount: number
-  activeOfficesCount: number
-  inactiveOfficesCount: number
 }

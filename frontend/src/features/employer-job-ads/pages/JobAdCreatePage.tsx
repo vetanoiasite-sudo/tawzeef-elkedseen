@@ -15,8 +15,8 @@ export default function JobAdCreatePage() {
   const create = useCreateJobAd()
   const { data: offices, isLoading: officesLoading } = useMyEmployerOffices()
 
-  // Needs at least one Approved office to pick from (confirmed 2026-11-24: an employer may post
-  // through any office it's Approved at, chosen per ad — JobAdForm's own office picker).
+  // The company must be approved by the office first. El-Kedseen (2026-12-10): one office only —
+  // the ad goes through it automatically, there's no office picker in JobAdForm anymore.
   const hasApprovedOffice = (offices ?? []).some((o) => o.verificationStatus === 'Approved')
 
   return (

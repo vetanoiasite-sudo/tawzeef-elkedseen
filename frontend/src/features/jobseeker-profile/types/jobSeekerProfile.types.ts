@@ -121,11 +121,6 @@ export type UpdateDesiredCategoryPayload = {
   desiredCategoryId?: string
 }
 
-export type SubmitJobSeekerOfficesPayload = {
-  officeIds: string[]
-  allOffices: boolean
-}
-
 export type UpdateJobSeekerProfilePayload = {
   email?: string
   address?: string

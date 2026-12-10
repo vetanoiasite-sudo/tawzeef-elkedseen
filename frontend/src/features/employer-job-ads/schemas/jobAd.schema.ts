@@ -10,9 +10,6 @@ import {
 import { validateJobTerms, type JobTermsValue } from '@/shared/lib/jobTerms'
 
 export const jobAdFormSchema = z.object({
-  /** Which of the employer's own Approved offices this ad posts through — fixed once set on an
-   * existing ad (JobAdvertisementService.UpdateAsync never changes it), only ever chosen on create. */
-  officeId: z.string().min(1, 'validation:required'),
   /** Confirmed 2026-11-30: the employer picks the package while filling in the ad's own details —
    * not the office at payment-confirm time (same direction as commercial ads). */
   jobAdvertisementPackageId: z.string().min(1, 'validation:required'),

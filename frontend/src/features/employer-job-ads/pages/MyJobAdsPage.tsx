@@ -42,7 +42,7 @@ export default function MyJobAdsPage() {
               <div className="flex flex-col gap-1">
                 <p className="font-semibold text-text">{row.title}</p>
                 <p className="text-xs text-text-muted">
-                  {row.officeName ?? '—'} · {row.city ?? '—'} · {t('columnVacancies')}:{' '}
+                  {row.city ?? '—'} · {t('columnVacancies')}:{' '}
                   {row.vacancyCount}
                 </p>
                 {row.status === 'Published' && row.paymentDueAt && (

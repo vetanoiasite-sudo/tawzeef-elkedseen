@@ -7,30 +7,28 @@ import { OfficeLogoUploadCard } from './OfficeLogoUploadCard'
 import type { Office, UpdateOfficePayload } from '../types/superAdmin.types'
 import { Card } from '@/shared/ui/Card'
 import { Button } from '@/shared/ui/Button'
-import { StatusTag } from '@/shared/ui/StatusTag'
 
+/** The office card on the SuperAdmin's office page. El-Kedseen (2026-12-10): one office only —
+ * edit its data and logo, invite its service manager; no turning it off (that used to lock every
+ * staff member out) and no office code. */
 export function OfficeRow({
   office,
   isSaving,
   saveError,
-  isTogglingStatus,
   isInviting,
   inviteError,
   isUploadingLogo,
   onSave,
-  onToggleStatus,
   onInviteAdmin,
   onUploadLogo,
 }: {
   office: Office
   isSaving: boolean
   saveError?: string
-  isTogglingStatus: boolean
   isInviting: boolean
   inviteError?: string
   isUploadingLogo: boolean
   onSave: (payload: UpdateOfficePayload) => void
-  onToggleStatus: () => void
   onInviteAdmin: (payload: InviteOfficeUserPayload) => void
   onUploadLogo: (file: File) => void
 }) {
@@ -44,7 +42,7 @@ export function OfficeRow({
         office={office}
         isSubmitting={isSaving}
         error={saveError}
-        onSubmit={(payload) => onSave(payload as UpdateOfficePayload)}
+        onSubmit={onSave}
         onCancel={() => setEditing(false)}
       />
     )
@@ -65,6 +63,8 @@ export function OfficeRow({
     )
   }
 
+  const place = [office.governorate, office.city].filter(Boolean).join('، ')
+
   return (
     <Card className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-3">
@@ -74,34 +74,17 @@ export function OfficeRow({
           onUpload={onUploadLogo}
         />
         <div className="flex flex-col gap-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="font-medium text-text">{office.name}</p>
-            <StatusTag domain="office" value={office.status} label={t(`status.${office.status}`)} />
-          </div>
-          <p className="text-sm text-text-muted">
-            {office.code} · {office.city ?? '—'}
-          </p>
+          <p className="font-medium text-text">{office.arName || office.name}</p>
+          {place && <p className="text-sm text-text-muted">{place}</p>}
         </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {office.status === 'Active' && (
-          <Button variant="secondary" onClick={() => setInviting(true)}>
-            {t('inviteOfficeAdminAction')}
-          </Button>
-        )}
+        <Button variant="secondary" onClick={() => setInviting(true)}>
+          {t('inviteOfficeAdminAction')}
+        </Button>
         <Button variant="secondary" onClick={() => setEditing(true)}>
           {t('editAction')}
-        </Button>
-        <Button
-          variant={office.status === 'Active' ? 'danger' : 'success'}
-          disabled={isTogglingStatus}
-          onClick={() => {
-            if (office.status === 'Active' && !window.confirm(t('deactivateConfirm'))) return
-            onToggleStatus()
-          }}
-        >
-          {office.status === 'Active' ? t('deactivateAction') : t('activateAction')}
         </Button>
       </div>
     </Card>

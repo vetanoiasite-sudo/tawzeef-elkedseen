@@ -4,7 +4,6 @@ import type {
   EmployerDocumentTypeCode,
   EmployerOfficeStatus,
   EmployerProfile,
-  SubmitEmployerOfficesPayload,
   UpdateEmployerProfilePayload,
 } from '../types/employerProfile.types'
 
@@ -15,8 +14,6 @@ export const employerProfileApi = {
   getMyOffices: () => httpClient.get<EmployerOfficeStatus[]>('/api/employers/me/offices'),
   /** Company name + logo — owner and company staff (2026-12-08). */
   getMyCard: () => httpClient.get<{ id: string; displayName: string; logoUrl: string | null; isOwner: boolean }>('/api/employers/me/card'),
-  submitToOffices: (payload: SubmitEmployerOfficesPayload) =>
-    httpClient.post<EmployerOfficeStatus[]>('/api/employers/me/offices', payload),
   uploadDocument: ({
     documentType,
     file,

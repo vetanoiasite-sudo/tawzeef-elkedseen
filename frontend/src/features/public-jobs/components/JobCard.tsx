@@ -44,9 +44,6 @@ export function JobCard({ job }: { job: JobListItem }) {
           )}
           <JobTermsChips job={job} />
         </div>
-        <p className="text-xs font-medium text-brand">
-          {t('publicJobs:officeLabel', { defaultValue: 'مكتب التوظيف' })}: {job.officeName}
-        </p>
 
         {job.publishedAt && (
           <p className="text-xs text-text-muted">

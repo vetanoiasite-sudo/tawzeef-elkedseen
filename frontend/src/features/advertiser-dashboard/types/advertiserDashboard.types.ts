@@ -96,7 +96,6 @@ export type CommercialAdDetail = {
 }
 
 export type CreateCommercialAdPayload = {
-  officeId: string
   commercialAdPackageId: string
   title: string
   clickThroughUrl?: string

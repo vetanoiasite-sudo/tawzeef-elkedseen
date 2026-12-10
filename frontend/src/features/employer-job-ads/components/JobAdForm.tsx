@@ -6,7 +6,6 @@ import { z } from 'zod'
 import { jobAdFormSchema, type JobAdFormValues } from '../schemas/jobAd.schema'
 import type { JobAdDetail } from '../types/employerJobAds.types'
 import { useActiveJobAdPackages } from '../api/employerJobAds.queries'
-import { useMyEmployerOffices } from '@/features/employer-profile/api/employerProfile.queries'
 import { TextInput, TextArea } from '@/shared/ui/TextInput'
 import { Select } from '@/shared/ui/Select'
 import { Button } from '@/shared/ui/Button'
@@ -31,12 +30,6 @@ export function JobAdForm({
 }) {
   const { t } = useTranslation(['employerJobAds', 'validation'])
   const { data: governorates } = useGovernorates()
-  const { data: offices } = useMyEmployerOffices()
-  // Approved AND cooperation active — the backend refuses ads at an office that stopped
-  // cooperating (2026-12-03), so such an office isn't offered at all.
-  const approvedOffices = (offices ?? []).filter(
-    (o) => o.verificationStatus === 'Approved' && o.cooperationStatus === 'Active',
-  )
   const {
     register,
     handleSubmit,
@@ -47,7 +40,6 @@ export function JobAdForm({
   } = useForm<z.input<typeof jobAdFormSchema>, unknown, JobAdFormValues>({
     resolver: zodResolver(jobAdFormSchema),
     defaultValues: {
-      officeId: ad?.officeId ?? '',
       jobAdvertisementPackageId: ad?.package?.id ?? '',
       title: ad?.title ?? '',
       description: ad?.description ?? '',
@@ -60,7 +52,6 @@ export function JobAdForm({
       terms: toJobTermsValue(ad?.terms),
     },
   })
-  const officeId = watch('officeId')
   const jobAdvertisementPackageId = watch('jobAdvertisementPackageId')
 
   // The city picker cascades on the chosen governorate — confirmed 2026-12-02: previously "city"
@@ -82,18 +73,7 @@ export function JobAdForm({
     }
   }, [governorateName, setValue])
 
-  // Auto-select the employer's only Approved office once it loads — on create only, and only
-  // while nothing has been chosen yet (never overrides an explicit pick or an existing ad's fixed
-  // office).
-  useEffect(() => {
-    const onlyOffice = approvedOffices.length === 1 ? approvedOffices[0] : undefined
-    if (ad || !onlyOffice) return
-    if (getValues('officeId')) return
-    setValue('officeId', onlyOffice.officeId)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [approvedOffices.length])
-
-  const { data: packages } = useActiveJobAdPackages(officeId || '')
+  const { data: packages } = useActiveJobAdPackages()
   const isPackageLocked = !!ad?.publishedAt
   // A published ad keeps its own package even if the office deactivated it since — it must
   // still appear (and stay selected) in the locked picker.
@@ -147,50 +127,30 @@ export function JobAdForm({
   return (
     <form onSubmit={(e) => void handleSubmit(onSubmit)(e)} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {!ad && (
+        {activePackages.length === 0 ? (
+          <p className="text-sm text-danger sm:col-span-2">
+            {t('employerJobAds:noActivePackages')}
+          </p>
+        ) : (
           <Select
-            id="officeId"
-            label={t('employerJobAds:officeLabel', { defaultValue: 'مكتب التوظيف' })}
+            id="jobAdvertisementPackageId"
+            label={t('employerJobAds:packageLabel')}
             className="sm:col-span-2"
-            error={errors.officeId ? t(errors.officeId.message ?? '') : undefined}
-            {...register('officeId')}
+            error={errors.jobAdvertisementPackageId ? t(errors.jobAdvertisementPackageId.message ?? '') : undefined}
+            value={effectivePackageId}
+            onChange={(e) => setValue('jobAdvertisementPackageId', e.target.value)}
+            // Locked once the ad has been published (backend refuses the change too — the
+            // payment is recorded against this package).
+            disabled={isPackageLocked}
+            helperText={isPackageLocked ? t('employerJobAds:packageLockedHint') : undefined}
           >
-            <option value="" disabled>
-              {t('employerJobAds:officePlaceholder', { defaultValue: 'اختر مكتب التوظيف' })}
-            </option>
-            {approvedOffices.map((office) => (
-              <option key={office.officeId} value={office.officeId}>
-                {office.city ? `${office.officeName} — ${office.city}` : office.officeName}
+            {activePackages.map((pkg) => (
+              <option key={pkg.id} value={pkg.id}>
+                {pkg.name} — {pkg.price} {pkg.currency} {t('employerJobAds:packagePriceSuffix', { days: pkg.durationDays })}
               </option>
             ))}
           </Select>
         )}
-
-        {officeId &&
-          (activePackages.length === 0 ? (
-            <p className="text-sm text-danger sm:col-span-2">
-              {t('employerJobAds:noActivePackages')}
-            </p>
-          ) : (
-            <Select
-              id="jobAdvertisementPackageId"
-              label={t('employerJobAds:packageLabel')}
-              className="sm:col-span-2"
-              error={errors.jobAdvertisementPackageId ? t(errors.jobAdvertisementPackageId.message ?? '') : undefined}
-              value={effectivePackageId}
-              onChange={(e) => setValue('jobAdvertisementPackageId', e.target.value)}
-              // Locked once the ad has been published (backend refuses the change too — the
-              // payment is recorded against this package).
-              disabled={isPackageLocked}
-              helperText={isPackageLocked ? t('employerJobAds:packageLockedHint') : undefined}
-            >
-              {activePackages.map((pkg) => (
-                <option key={pkg.id} value={pkg.id}>
-                  {pkg.name} — {pkg.price} {pkg.currency} {t('employerJobAds:packagePriceSuffix', { days: pkg.durationDays })}
-                </option>
-              ))}
-            </Select>
-          ))}
 
         <TextInput
           id="title"

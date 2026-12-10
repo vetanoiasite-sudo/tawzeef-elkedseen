@@ -37,29 +37,13 @@ export default function EmployerDashboardPage() {
           ) : (
             <>
               {(() => {
-                const approvedCount = offices.filter((o) => o.verificationStatus === 'Approved').length
-                if (approvedCount > 0) {
-                  return (
-                    <StatusTag
-                      domain="employerVerification"
-                      value="Approved"
-                      label={t('employerProfile:approvedAtOfficesCount', {
-                        count: approvedCount,
-                        defaultValue: `معتمد في ${approvedCount} مكتب`,
-                      })}
-                    />
-                  )
-                }
-                // Otherwise show whichever real status is most "active" — Submitted/UnderReview
-                // before Rejected/Suspended before Draft before NotSubmitted — never a fake
-                // hardcoded status that doesn't match what's actually stored.
-                const priority = ['Submitted', 'UnderReview', 'Rejected', 'Suspended', 'Draft', 'NotSubmitted']
-                const best = priority.find((status) => offices.some((o) => o.verificationStatus === status))
+                // El-Kedseen (2026-12-10): one office — its status, as stored.
+                const status = offices[0]?.verificationStatus ?? 'NotSubmitted'
                 const label =
-                  best === 'NotSubmitted' || !best
-                    ? t('employerProfile:officeNotSubmitted', { defaultValue: 'لم يتقدم' })
-                    : t(`employerProfile:status.${best}`)
-                return <StatusTag domain="employerVerification" value={best ?? 'NotSubmitted'} label={label} />
+                  status === 'NotSubmitted'
+                    ? t('employerProfile:officeNotSubmitted', { defaultValue: 'لسه متبعتش للمكتب' })
+                    : t(`employerProfile:status.${status}`)
+                return <StatusTag domain="employerVerification" value={status} label={label} />
               })()}
               {/* The company profile is the owner's only (2026-12-08 — company staff don't see it). */}
               {hasPermission('employers.viewown') && (

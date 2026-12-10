@@ -43,8 +43,7 @@ const nationalIdSchema = z
 // registration-wizard steps — "البيانات الشخصية" (this schema: the account/security essentials
 // plus the doc's personal-attribute items) and "البيانات الوظيفية" (jobSeekerJobDataSchema below).
 // Email is collected and verified by the earlier email-OTP step (EmailStep/OtpStep), not here.
-// Confirmed 2026-11-24: a job seeker may submit to several offices (or all of them) at
-// registration, not just one — see OfficeMultiSelect.
+// El-Kedseen (2026-12-10): one office only — nobody picks an office at sign-up anymore.
 export const jobSeekerPersonalDataSchema = z
   .object({
     // Confirmed 2026-12-02: the doc explicitly notes this name must be in Arabic (it comes off
@@ -55,14 +54,6 @@ export const jobSeekerPersonalDataSchema = z
     mobileNumber: phoneSchema,
     password: z.string().min(8, 'validation:passwordTooShort'),
     confirmPassword: z.string().min(1, 'validation:required'),
-    // No Zod .default() here — RHF's own defaultValues already seeds these as []/false, and a
-    // Zod-level default would make the schema's input/output types diverge (officeIds optional on
-    // input, required on output), which breaks useForm<JobSeekerPersonalDataFormValues>'s single
-    // type parameter (confirmed 2026-11-24, caught by `tsc -b`, the project's real typecheck
-    // command — bare `tsc --noEmit` on the root tsconfig.json no-ops since it has an empty
-    // "files": []).
-    officeIds: z.array(z.string()),
-    allOffices: z.boolean(),
     // 2026-12-08: everything below is required (shared/lib/jobSeekerRequiredFields.ts) —
     // conscription only for men, its rating/reason only for the matching status.
     governorate: z.string().trim().min(1, 'validation:required').max(100, 'validation:tooLong'),
@@ -80,10 +71,6 @@ export const jobSeekerPersonalDataSchema = z
   .refine((v) => v.password === v.confirmPassword, {
     message: 'validation:passwordMismatch',
     path: ['confirmPassword'],
-  })
-  .refine((v) => v.allOffices || v.officeIds.length > 0, {
-    message: 'validation:required',
-    path: ['officeIds'],
   })
   .superRefine((v, ctx) => {
     requireDateOfBirth(ctx, v.dateOfBirth)
@@ -136,9 +123,6 @@ export const jobSeekerJobDataSchema = z.object({
 })
 export type JobSeekerJobDataFormValues = z.infer<typeof jobSeekerJobDataSchema>
 
-// Confirmed 2026-11-24: employer registration mirrors job-seeker registration exactly, office
-// choice included — see jobSeekerPersonalDataSchema's doc comment just above for why there's no
-// Zod .default() on officeIds/allOffices.
 export const employerDetailsSchema = z
   .object({
     representativeName: z
@@ -156,21 +140,15 @@ export const employerDetailsSchema = z
     hiringContactEmail: z.union([z.literal(''), z.email('validation:emailFormat')]),
     password: z.string().min(8, 'validation:passwordTooShort'),
     confirmPassword: z.string().min(1, 'validation:required'),
-    officeIds: z.array(z.string()),
-    allOffices: z.boolean(),
   })
   .refine((v) => v.password === v.confirmPassword, {
     message: 'validation:passwordMismatch',
     path: ['confirmPassword'],
   })
-  .refine((v) => v.allOffices || v.officeIds.length > 0, {
-    message: 'validation:required',
-    path: ['officeIds'],
-  })
 export type EmployerDetailsFormValues = z.infer<typeof employerDetailsSchema>
 
 // Advertiser registration — no LegalName (not a company-vetting flow, just an identity + optional
-// representative), otherwise mirrors employerDetailsSchema exactly (same office-choice reasoning).
+// representative), otherwise mirrors employerDetailsSchema exactly.
 export const advertiserDetailsSchema = z
   .object({
     displayName: z.string().trim().min(2, 'validation:required').max(250, 'validation:tooLong'),
@@ -178,16 +156,10 @@ export const advertiserDetailsSchema = z
     mobileNumber: phoneSchema,
     password: z.string().min(8, 'validation:passwordTooShort'),
     confirmPassword: z.string().min(1, 'validation:required'),
-    officeIds: z.array(z.string()),
-    allOffices: z.boolean(),
   })
   .refine((v) => v.password === v.confirmPassword, {
     message: 'validation:passwordMismatch',
     path: ['confirmPassword'],
-  })
-  .refine((v) => v.allOffices || v.officeIds.length > 0, {
-    message: 'validation:required',
-    path: ['officeIds'],
   })
 export type AdvertiserDetailsFormValues = z.infer<typeof advertiserDetailsSchema>
 

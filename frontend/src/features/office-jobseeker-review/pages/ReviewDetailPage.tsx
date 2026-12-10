@@ -115,9 +115,6 @@ export default function ReviewDetailPage() {
 
       <Card className="flex flex-col gap-2">
         <div className="flex items-center gap-2 text-sm text-text-muted">
-          {t('officeLabel', { defaultValue: 'المكتب' })}: {profile.officeApplication.officeName}
-        </div>
-        <div className="flex items-center gap-2 text-sm text-text-muted">
           {t('columnStatus')}:
           <StatusTag
             domain="jobSeekerReview"

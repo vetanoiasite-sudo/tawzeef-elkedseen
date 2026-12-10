@@ -81,12 +81,3 @@ export function useMyJobSeekerOffices() {
     queryFn: api.getMyOffices,
   })
 }
-
-export function useSubmitJobSeekerOffices() {
-  const queryClient = useQueryClient()
-  const { api, scope } = useProfileSubject()
-  return useMutation({
-    mutationFn: api.submitToOffices,
-    onSuccess: (data) => queryClient.setQueryData(jobSeekerProfileKeys.myOffices(scope), data),
-  })
-}

@@ -71,8 +71,6 @@ export default function RegisterAdvertiserPage() {
         email,
         otpToken,
         password: values.password,
-        officeIds: values.officeIds,
-        allOffices: values.allOffices,
         acceptTerms,
       },
       {

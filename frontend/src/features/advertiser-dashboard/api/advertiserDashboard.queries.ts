@@ -47,11 +47,10 @@ export function useMyCommercialAdDetail(id: string) {
 
 /** The create/edit-ad form's package picker — active packages for whichever office the
  * advertiser currently has selected. */
-export function useActiveCommercialAdPackages(officeId: string) {
+export function useActiveCommercialAdPackages() {
   return useQuery({
-    queryKey: advertiserDashboardKeys.activePackages(officeId),
-    queryFn: () => advertiserDashboardApi.listActivePackagesForOffice(officeId),
-    enabled: officeId.length > 0,
+    queryKey: advertiserDashboardKeys.activePackages(),
+    queryFn: advertiserDashboardApi.listActivePackages,
   })
 }
 

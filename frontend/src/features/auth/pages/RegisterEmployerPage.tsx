@@ -95,8 +95,6 @@ export default function RegisterEmployerPage() {
         hiringContactName: values.hiringContactName,
         hiringContactPhone: values.hiringContactPhone,
         hiringContactEmail: values.hiringContactEmail || undefined,
-        officeIds: values.officeIds,
-        allOffices: values.allOffices,
         acceptTerms,
       },
       {

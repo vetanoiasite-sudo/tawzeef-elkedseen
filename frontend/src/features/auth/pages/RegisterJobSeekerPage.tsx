@@ -168,8 +168,6 @@ export default function RegisterJobSeekerPage() {
         email,
         otpToken,
         password: personalData.password,
-        officeIds: personalData.officeIds,
-        allOffices: personalData.allOffices,
         acceptTerms,
       },
       {

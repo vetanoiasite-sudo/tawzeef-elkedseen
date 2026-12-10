@@ -57,7 +57,6 @@ export default function AdvertiserDashboardPage() {
               <Card className="flex flex-wrap items-center justify-between gap-3 transition-colors duration-150 hover:border-brand">
                 <div className="flex flex-col gap-1">
                   <p className="font-semibold text-text">{ad.title}</p>
-                  <p className="text-xs text-text-muted">{ad.officeName ?? '—'}</p>
                 </div>
                 <StatusTag domain="commercialAd" value={ad.status} label={t(`status.${ad.status}`)} />
               </Card>

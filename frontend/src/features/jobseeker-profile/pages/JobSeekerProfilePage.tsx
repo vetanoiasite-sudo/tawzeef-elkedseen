@@ -138,8 +138,9 @@ export default function JobSeekerProfilePage() {
 
   const presentTypes = new Set(profile.documents.map((d) => d.documentType))
   const allDocumentsPresent = REQUIRED_DOCUMENT_TYPES.every((type) => presentTypes.has(type))
+  // El-Kedseen (2026-12-10): one office — "NotSubmitted" (no row yet) is sent to it on submit too.
   const hasPendingOffice = (offices ?? []).some(
-    (o) => o.reviewStatus === 'Draft' || o.reviewStatus === 'Rejected',
+    (o) => o.reviewStatus === 'Draft' || o.reviewStatus === 'Rejected' || o.reviewStatus === 'NotSubmitted',
   )
   const canSubmit = hasPendingOffice && allDocumentsPresent
 

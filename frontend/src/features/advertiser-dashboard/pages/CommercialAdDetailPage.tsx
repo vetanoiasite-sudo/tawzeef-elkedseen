@@ -49,7 +49,6 @@ export default function CommercialAdDetailPage() {
 
       <Card className="flex flex-col gap-5">
         <PageHeader title={ad.title} />
-        <p className="text-sm text-text-muted">{ad.officeName}</p>
 
         <div className="aspect-[16/5] w-full overflow-hidden rounded-200 bg-surface-muted">
           {imageSrc && <img src={imageSrc} alt="" className="size-full object-cover" />}

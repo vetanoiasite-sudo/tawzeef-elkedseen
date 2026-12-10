@@ -7,5 +7,5 @@ export const advertiserDashboardKeys = {
   adsList: (filter: CommercialAdQueryFilter) =>
     [...advertiserDashboardKeys.ads, 'list', filter] as const,
   adDetail: (id: string) => [...advertiserDashboardKeys.ads, 'detail', id] as const,
-  activePackages: (officeId: string) => ['advertiserDashboard', 'packages', officeId] as const,
+  activePackages: () => ['advertiserDashboard', 'packages'] as const,
 }

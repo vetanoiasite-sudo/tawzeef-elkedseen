@@ -37,14 +37,6 @@ export function useMyEmployerOffices() {
   })
 }
 
-export function useSubmitEmployerOffices() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: employerProfileApi.submitToOffices,
-    onSuccess: (data) => queryClient.setQueryData(employerProfileKeys.myOffices(), data),
-  })
-}
-
 export function useUploadEmployerDocument() {
   const queryClient = useQueryClient()
   return useMutation({

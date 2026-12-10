@@ -29,7 +29,7 @@ export const employerJobAdsAr = {
   packageLabel: 'الباقة',
   packageLockedHint: 'الباقة مينفعش تتغير بعد ما الإعلان اتنشر.',
   packagePriceSuffix: '/ {{days}} يوم',
-  noActivePackages: 'المكتب ده لسه معندوش باقات إعلانات وظيفية متاحة.',
+  noActivePackages: 'المكتب لسه معندوش باقات إعلانات وظيفية متاحة.',
   titleLabel: 'عنوان الوظيفة',
   descriptionLabel: 'الوصف',
   governorateLabel: 'المحافظة',

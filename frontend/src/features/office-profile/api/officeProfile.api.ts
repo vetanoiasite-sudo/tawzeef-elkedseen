@@ -10,5 +10,4 @@ export const officeProfileApi = {
     form.append('file', file)
     return httpClient.post<OfficeProfile>('/api/offices/me/logo', form)
   },
-  getPublicOffice: (id: string) => httpClient.get<OfficeProfile>(`/api/offices/${id}/public`),
 }

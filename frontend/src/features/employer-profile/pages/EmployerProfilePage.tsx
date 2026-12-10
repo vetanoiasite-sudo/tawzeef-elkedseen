@@ -87,8 +87,9 @@ export default function EmployerProfilePage() {
   // Server-driven per business type (2026-12-03) — never a fixed list here.
   const requiredTypes = profile.requiredDocumentTypes
   const allDocumentsPresent = requiredTypes.every((type) => presentTypes.has(type))
+  // El-Kedseen (2026-12-10): one office — "NotSubmitted" (no row yet) is sent to it on submit too.
   const hasPendingOffice = (offices ?? []).some(
-    (o) => o.verificationStatus === 'Draft' || o.verificationStatus === 'Rejected',
+    (o) => o.verificationStatus === 'Draft' || o.verificationStatus === 'Rejected' || o.verificationStatus === 'NotSubmitted',
   )
   const canSubmit = hasPendingOffice && allDocumentsPresent
 

@@ -17,7 +17,6 @@ import type {
 
 function toRequestDto(values: JobAdFormValues) {
   return {
-    officeId: values.officeId,
     jobAdvertisementPackageId: values.jobAdvertisementPackageId,
     title: values.title,
     description: values.description || null,
@@ -41,8 +40,9 @@ export const employerJobAdsApi = {
   getById: (id: string) => httpClient.get<JobAdDetail>(`/api/employer/job-advertisements/${id}`),
   // What the create/edit form's package picker offers — active packages for the office the
   // employer picked (confirmed 2026-11-30: the employer chooses the package, not the office).
-  listActivePackagesForOffice: (officeId: string) =>
-    httpClient.get<JobAdPackageOption[]>('/api/employer/job-advertisements/packages', { query: { officeId } }),
+  // El-Kedseen (2026-12-10): one office — its packages, nothing to choose.
+  listActivePackages: () =>
+    httpClient.get<JobAdPackageOption[]>('/api/employer/job-advertisements/packages'),
   create: (values: JobAdFormValues) =>
     httpClient.post<JobAdDetail>('/api/employer/job-advertisements', toRequestDto(values)),
   update: (id: string, values: JobAdFormValues) =>

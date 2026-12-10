@@ -2,14 +2,14 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGovernorates } from '@/features/governorates'
 import { useCities } from '@/features/cities'
-import type { CreateOfficePayload, Office, UpdateOfficePayload } from '../types/superAdmin.types'
+import type { Office, UpdateOfficePayload } from '../types/superAdmin.types'
 import { Card } from '@/shared/ui/Card'
 import { Button } from '@/shared/ui/Button'
 import { TextInput } from '@/shared/ui/TextInput'
 import { Select } from '@/shared/ui/Select'
 
-/** Shared by both create and edit — edit passes `office` and the code field becomes read-only
- * (it's the tenant key other records link to, so it's immutable once set). */
+/** Edits the office's data. El-Kedseen (2026-12-10): one office only — there's no "add an office"
+ * anymore, and the internal office code isn't shown. */
 export function OfficeForm({
   office,
   isSubmitting,
@@ -17,24 +17,23 @@ export function OfficeForm({
   onSubmit,
   onCancel,
 }: {
-  office?: Office
+  office: Office
   isSubmitting: boolean
   error?: string
-  onSubmit: (payload: CreateOfficePayload | UpdateOfficePayload) => void
+  onSubmit: (payload: UpdateOfficePayload) => void
   onCancel: () => void
 }) {
   const { t } = useTranslation('superAdmin')
   const { data: governorates } = useGovernorates()
-  const [name, setName] = useState(office?.name ?? '')
-  const [arName, setArName] = useState(office?.arName ?? '')
-  const [code, setCode] = useState(office?.code ?? '')
-  const [address, setAddress] = useState(office?.address ?? '')
-  const [governorate, setGovernorate] = useState(office?.governorate ?? '')
-  const [city, setCity] = useState(office?.city ?? '')
+  const [name, setName] = useState(office.name)
+  const [arName, setArName] = useState(office.arName ?? '')
+  const [address, setAddress] = useState(office.address ?? '')
+  const [governorate, setGovernorate] = useState(office.governorate ?? '')
+  const [city, setCity] = useState(office.city ?? '')
   const selectedGovernorateId = governorates?.find((g) => g.name === governorate)?.id
   const { data: cities } = useCities(selectedGovernorateId)
-  const [phone, setPhone] = useState(office?.phone ?? '')
-  const [email, setEmail] = useState(office?.email ?? '')
+  const [phone, setPhone] = useState(office.phone ?? '')
+  const [email, setEmail] = useState(office.email ?? '')
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -47,11 +46,7 @@ export function OfficeForm({
       phone: phone.trim() || undefined,
       email: email.trim() || undefined,
     }
-    onSubmit(
-      office
-        ? { ...base, paymentContactPhone: office.paymentContactPhone ?? undefined }
-        : { ...base, code: code.trim() },
-    )
+    onSubmit({ ...base, paymentContactPhone: office.paymentContactPhone ?? undefined })
   }
 
   return (
@@ -71,15 +66,6 @@ export function OfficeForm({
             onChange={(e) => setArName(e.target.value)}
           />
         </div>
-
-        <TextInput
-          id="officeCode"
-          label={t('codeLabel')}
-          helperText={office ? t('codeHelp') : undefined}
-          value={code}
-          disabled={Boolean(office)}
-          onChange={(e) => setCode(e.target.value)}
-        />
 
         <TextInput
           id="officeAddress"
@@ -143,11 +129,11 @@ export function OfficeForm({
           <Button
             type="submit"
             variant="primary"
-            disabled={isSubmitting || !name.trim() || (!office && !code.trim())}
+            disabled={isSubmitting || !name.trim()}
             loading={isSubmitting}
-            loadingText={office ? 'جارِ الحفظ...' : 'جارِ الإنشاء...'}
+            loadingText="جارِ الحفظ..."
           >
-            {office ? t('saveChanges') : t('createOffice')}
+            {t('saveChanges')}
           </Button>
           <Button type="button" variant="secondary" onClick={onCancel}>
             {t('cancel')}

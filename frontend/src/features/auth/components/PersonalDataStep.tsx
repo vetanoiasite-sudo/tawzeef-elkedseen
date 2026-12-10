@@ -9,7 +9,6 @@ import {
 import { TextInput } from '@/shared/ui/TextInput'
 import { Select } from '@/shared/ui/Select'
 import { Button } from '@/shared/ui/Button'
-import { OfficeMultiSelect } from '@/shared/ui/OfficeMultiSelect'
 import { useGovernorates } from '@/features/governorates'
 import { useCities } from '@/features/cities'
 import { useReapplySelectValue } from '@/shared/lib/useReapplySelectValue'
@@ -19,7 +18,7 @@ import { todayIso } from '@/shared/lib/jobSeekerRequiredFields'
 /**
  * Registration wizard's "البيانات الشخصية" step (خطوات التسجيل لطالب العمل.docx, confirmed
  * 2026-12-02: step 5 "بيانات الحساب" split in two) — the account/security essentials (name,
- * national id, mobile, password, office choice) plus the doc's personal-attribute items (social
+ * national id, mobile, password) plus the doc's personal-attribute items (social
  * status, conscription, address). JobDataStep is the second half.
  *
  * `defaultValues`/`onBack` round-trip the form through the parent page's own state — confirmed
@@ -65,8 +64,6 @@ export function PersonalDataStep({
       mobileNumber: '',
       password: '',
       confirmPassword: '',
-      officeIds: [],
-      allOffices: false,
       governorate: '',
       city: '',
       address: '',
@@ -79,8 +76,6 @@ export function PersonalDataStep({
       ...defaultValues,
     },
   })
-  const officeIds = watch('officeIds')
-  const allOffices = watch('allOffices')
   const conscriptionStatus = watch('conscriptionStatus')
   const gender = watch('gender')
 
@@ -306,20 +301,6 @@ export function PersonalDataStep({
         error={errors.confirmPassword ? t(errors.confirmPassword.message ?? '') : undefined}
         {...register('confirmPassword')}
       />
-
-      <div className="flex flex-col gap-1.5">
-        <label className="text-[14px] font-bold text-content-primary">
-          {t('auth:officeLabel')}
-        </label>
-        <OfficeMultiSelect
-          value={{ officeIds, allOffices }}
-          onChange={(next) => {
-            setValue('officeIds', next.officeIds, { shouldValidate: true })
-            setValue('allOffices', next.allOffices, { shouldValidate: true })
-          }}
-          error={errors.officeIds ? t(errors.officeIds.message ?? '') : undefined}
-        />
-      </div>
 
       {submitError && <p className="text-sm text-danger">{submitError}</p>}
 

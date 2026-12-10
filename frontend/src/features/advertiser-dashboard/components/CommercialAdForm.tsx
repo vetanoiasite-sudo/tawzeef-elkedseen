@@ -4,22 +4,17 @@ import { TextInput } from '@/shared/ui/TextInput'
 import { Select } from '@/shared/ui/Select'
 import { Button } from '@/shared/ui/Button'
 import { useActiveCommercialAdPackages } from '../api/advertiserDashboard.queries'
-import type { AdvertiserOfficeStatus } from '../types/advertiserDashboard.types'
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png']
 
 export function CommercialAdForm({
-  offices,
   isSubmitting,
   error,
   onSubmit,
 }: {
-  /** Already filtered to the advertiser's own Approved offices by the caller. */
-  offices: AdvertiserOfficeStatus[]
   isSubmitting: boolean
   error?: string
   onSubmit: (values: {
-    officeId: string
     commercialAdPackageId: string
     title: string
     clickThroughUrl: string
@@ -27,7 +22,6 @@ export function CommercialAdForm({
   }) => void
 }) {
   const { t } = useTranslation('advertiserDashboard')
-  const [officeId, setOfficeId] = useState(offices[0]?.officeId ?? '')
   const [packageId, setPackageId] = useState('')
   const [title, setTitle] = useState('')
   const [clickThroughUrl, setClickThroughUrl] = useState('')
@@ -48,8 +42,7 @@ export function CommercialAdForm({
     setPreviewUrl(URL.createObjectURL(file))
   }
 
-  const effectiveOfficeId = officeId || offices[0]?.officeId || ''
-  const { data: packages } = useActiveCommercialAdPackages(effectiveOfficeId)
+  const { data: packages } = useActiveCommercialAdPackages()
   const activePackages = packages ?? []
   // Falls back to the first active package, computed at render time rather than synced via an
   // effect — same pattern PaymentConfirmForm (office-job-ads-review) uses for its own package Select.
@@ -57,26 +50,10 @@ export function CommercialAdForm({
   const selectedPackage = activePackages.find((p) => p.id === effectivePackageId)
 
   const isValid =
-    effectiveOfficeId.length > 0 && effectivePackageId.length > 0 && title.trim().length > 0 && image !== null
+    effectivePackageId.length > 0 && title.trim().length > 0 && image !== null
 
   return (
     <div className="flex flex-col gap-4">
-      <Select
-        id="officeId"
-        label={t('officeLabel')}
-        value={effectiveOfficeId}
-        onChange={(e) => {
-          setOfficeId(e.target.value)
-          setPackageId('')
-        }}
-      >
-        {offices.map((office) => (
-          <option key={office.officeId} value={office.officeId}>
-            {office.officeName}
-          </option>
-        ))}
-      </Select>
-
       {activePackages.length === 0 ? (
         <p className="text-sm text-danger">{t('noActivePackages')}</p>
       ) : (
@@ -157,7 +134,6 @@ export function CommercialAdForm({
         onClick={() =>
           image &&
           onSubmit({
-            officeId: effectiveOfficeId,
             commercialAdPackageId: effectivePackageId,
             title: title.trim(),
             clickThroughUrl: clickThroughUrl.trim(),

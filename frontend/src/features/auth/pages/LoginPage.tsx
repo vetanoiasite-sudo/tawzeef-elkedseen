@@ -47,7 +47,7 @@ export default function LoginPage() {
       <AuthHeader
         title={t('auth:loginTitle')}
         subtitle={t('auth:loginSubtitle', {
-          defaultValue: 'ادخل إلى حسابك للوصول إلى المكاتب والوظائف والطلبات.',
+          defaultValue: 'ادخل إلى حسابك للوصول إلى الوظائف والطلبات.',
         })}
       />
 

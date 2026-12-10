@@ -53,9 +53,6 @@ export type RegisterJobSeekerPayload = {
   email: string
   otpToken: string
   password: string
-  /** At least one, or allOffices — confirmed 2026-11-24 (OfficeMultiSelect's doc comment). */
-  officeIds: string[]
-  allOffices: boolean
   /** Must be true — backend rejects false (AuthDtos.cs RegisterJobSeekerDto.AcceptTerms's doc
    * comment). Added 2026-12-01. */
   acceptTerms: boolean
@@ -75,9 +72,6 @@ export type RegisterEmployerPayload = {
   hiringContactName: string
   hiringContactPhone: string
   hiringContactEmail?: string
-  /** At least one, or allOffices — confirmed 2026-11-24 (same as RegisterJobSeekerPayload). */
-  officeIds: string[]
-  allOffices: boolean
   acceptTerms: boolean
 }
 
@@ -90,8 +84,6 @@ export type RegisterAdvertiserPayload = {
   email: string
   otpToken: string
   password: string
-  officeIds: string[]
-  allOffices: boolean
   acceptTerms: boolean
 }
 

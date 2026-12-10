@@ -10,6 +10,7 @@ export const superAdminRoutes: AppRouteDef[] = [
     nav: { labelKey: 'superAdmin:dashboardNav' },
   },
   {
+    // El-Kedseen (2026-12-10): "بيانات المكتب" — the one office's data, not a list of offices.
     path: '/super-admin/offices',
     Component: lazy(() => import('./pages/SuperAdminOfficesPage')),
     access: { permission: 'offices.view', superAdminOnly: true },

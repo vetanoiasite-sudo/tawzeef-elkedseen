@@ -79,7 +79,7 @@ export function ComplaintForm({
           </option>
           {options.map((o) => (
             <option key={keyOf(o)} value={keyOf(o)}>
-              {o.subjectName} — {o.jobTitles.join('، ')} ({o.officeName})
+              {o.subjectName} — {o.jobTitles.join('، ')}
             </option>
           ))}
         </Select>

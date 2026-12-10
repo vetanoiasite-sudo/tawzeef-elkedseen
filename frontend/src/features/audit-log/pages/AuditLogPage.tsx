@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuditLog } from '../api/auditLog.queries'
 import type { AuditLogDecisionTypeCode, AuditLogTargetTypeCode } from '../types/auditLog.types'
-import { useAccess } from '@/shared/auth/useAccess'
 import { BackToHomeLink } from '@/shared/ui/BackToHomeLink'
 import { PageHeader } from '@/shared/ui/PageHeader'
 import { Card } from '@/shared/ui/Card'
@@ -23,10 +22,9 @@ const DECISION_TYPES: AuditLogDecisionTypeCode[] = [
 
 /** سجل التدقيق — a read-only viewer over OfficeDecision rows (suspend/reinstate/stop-cooperation/
  * resume-cooperation). Office staff implicitly see only their own office (the backend scopes it
- * server-side); SuperAdmin sees every office, so the office name column stays visible for them. */
+ * server-side). El-Kedseen (2026-12-10): one office only, so no office name is shown. */
 export default function AuditLogPage() {
   const { t } = useTranslation('auditLog')
-  const { isSuperAdmin } = useAccess()
   const [targetType, setTargetType] = useState<AuditLogTargetTypeCode | undefined>(undefined)
   const [decisionType, setDecisionType] = useState<AuditLogDecisionTypeCode | undefined>(undefined)
   const [pageIndex, setPageIndex] = useState(0)
@@ -100,11 +98,6 @@ export default function AuditLogPage() {
                 <span>
                   {t('columnBy')}: {entry.decidedByName ?? '—'}
                 </span>
-                {isSuperAdmin && entry.officeName && (
-                  <span>
-                    {t('columnOffice')}: {entry.officeName}
-                  </span>
-                )}
               </div>
 
               {entry.reason && (

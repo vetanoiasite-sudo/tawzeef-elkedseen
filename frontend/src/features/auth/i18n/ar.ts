@@ -39,8 +39,6 @@ export const authAr = {
   emailLabel: 'البريد الإلكتروني',
   passwordLabel: 'كلمة المرور',
   confirmPasswordLabel: 'تأكيد كلمة المرور',
-  officeLabel: 'مكتب التوظيف',
-  officePlaceholder: 'اختر مكتب التوظيف',
   createAccount: 'إنشاء الحساب',
   alreadyHaveAccount: 'هل لديك حساب؟',
   loginLink: 'تسجيل الدخول',

@@ -16,8 +16,6 @@ export const advertiserDashboardApi = {
   updateMyProfile: (payload: UpdateAdvertiserProfilePayload) =>
     httpClient.put<AdvertiserProfile>('/api/advertiser/me', payload),
   getMyOffices: () => httpClient.get<AdvertiserOfficeStatus[]>('/api/advertiser/me/offices'),
-  submitToOffices: (payload: { officeIds: string[]; allOffices: boolean }) =>
-    httpClient.post<AdvertiserOfficeStatus[]>('/api/advertiser/me/offices', payload),
 
   listMine: (filter: CommercialAdQueryFilter) =>
     httpClient.getPaged<CommercialAdListItem[]>('/api/advertiser/commercial-ads', {
@@ -26,13 +24,12 @@ export const advertiserDashboardApi = {
       pageSize: filter.pageSize,
     }),
   getById: (id: string) => httpClient.get<CommercialAdDetail>(`/api/advertiser/commercial-ads/${id}`),
-  // What the create/edit form's package picker offers — active packages for the office the
-  // advertiser picked (confirmed 2026-11-30: the advertiser chooses the package, not the office).
-  listActivePackagesForOffice: (officeId: string) =>
-    httpClient.get<CommercialAdPackageOption[]>('/api/advertiser/commercial-ads/packages', { query: { officeId } }),
+  // What the create/edit form's package picker offers — the office's active packages (the
+  // advertiser chooses the package; El-Kedseen 2026-12-10: one office, nothing else to choose).
+  listActivePackages: () =>
+    httpClient.get<CommercialAdPackageOption[]>('/api/advertiser/commercial-ads/packages'),
   create: (payload: CreateCommercialAdPayload) => {
     const form = new FormData()
-    form.append('OfficeId', payload.officeId)
     form.append('CommercialAdPackageId', payload.commercialAdPackageId)
     form.append('Title', payload.title)
     if (payload.clickThroughUrl) form.append('ClickThroughUrl', payload.clickThroughUrl)

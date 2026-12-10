@@ -101,12 +101,6 @@ export default function JobAdDetailPage() {
                 <p className="whitespace-pre-line text-text">{ad.description}</p>
               </div>
             )}
-            <div>
-              <p className="text-text-muted">
-                {t('officeLabel', { defaultValue: 'مكتب التوظيف' })}
-              </p>
-              <p className="text-text">{ad.officeName ?? '—'}</p>
-            </div>
             {ad.createdByName && (
               <div>
                 <p className="text-text-muted">نزّله</p>

@@ -6,7 +6,6 @@ export const auditLogAr = {
   columnTarget: 'على',
   columnBy: 'بواسطة',
   columnReason: 'السبب',
-  columnOffice: 'المكتب',
   targetType: {
     JobSeeker: 'باحث عن عمل',
     Employer: 'صاحب عمل',
@@ -18,8 +17,6 @@ export const auditLogAr = {
     ResumeCooperation: 'استئناف التعاون',
   },
   emptyLog: 'لا يوجد سجل تدقيق مطابق',
-  officeFilterAll: 'كل المكاتب',
-  officeFilterLabel: 'المكتب',
   targetTypeFilterLabel: 'النوع',
   decisionTypeFilterLabel: 'الإجراء',
 }

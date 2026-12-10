@@ -64,7 +64,6 @@ export default function MyOfficeProfilePage() {
           avatarUrl={photoUrl}
           name={profile.fullName}
           title={t(`role.${profile.role}`)}
-          subtitle={profile.officeName}
           facts={[{ icon: 'mail', text: profile.email }]}
           onPhotoSelected={(file) => uploadPhoto.mutate(file)}
           isUploadingPhoto={uploadPhoto.isPending}
@@ -79,7 +78,6 @@ export default function MyOfficeProfilePage() {
           <div className="flex flex-col gap-4">
             <ProfileInfoItem icon="mail" label={t('emailLabel')} value={profile.email} ltr />
             <ProfileInfoItem icon="shield" label={t('roleLabel')} value={t(`role.${profile.role}`)} />
-            {profile.officeName && <ProfileInfoItem icon="building" label={t('officeLabel')} value={profile.officeName} />}
             <p className="rounded-200 bg-surface-muted p-3 text-xs text-content-tertiary">{t('emailHint')}</p>
           </div>
         </ProfileCard>
