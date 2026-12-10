@@ -24,10 +24,12 @@ export const officeAccountsAr = {
     CommercialAdPayment: 'دفع إعلان تجاري',
     CvTopUp: 'زيادة CVs لإعلان وظيفي',
     Refund: 'استرداد',
+    CoursePayment: 'دفع كورس',
   },
   refundOf: {
     Job: 'استرداد إعلان وظيفي',
     Commercial: 'استرداد إعلان تجاري',
+    Course: 'استرداد كورس',
   },
   viewReceiptAction: 'عرض صورة الإيصال',
   viewTransferAction: 'عرض صورة التحويل',

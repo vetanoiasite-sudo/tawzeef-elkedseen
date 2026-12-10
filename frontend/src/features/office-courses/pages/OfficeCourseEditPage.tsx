@@ -11,6 +11,7 @@ import { LoadingState } from '@/shared/ui/LoadingState'
 import { QueryErrorState } from '@/shared/ui/QueryErrorState'
 import { CourseForm } from '../components/CourseForm'
 import { CourseImagesCard } from '../components/CourseImagesCard'
+import { CoursePaymentsCard } from '../components/CoursePaymentsCard'
 import {
   useCreateOfficeCourse,
   useDeleteOfficeCourse,
@@ -124,6 +125,10 @@ export default function OfficeCourseEditPage() {
             </div>
           )}
         </Card>
+      )}
+
+      {course && hasPermission('officecoursepayments.view') && (
+        <CoursePaymentsCard courseId={course.id} canRecord={hasPermission('officecoursepayments.record')} />
       )}
 
       {course && <CourseImagesCard course={course} readOnly={!canManage} />}

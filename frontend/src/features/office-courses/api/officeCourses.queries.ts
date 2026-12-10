@@ -67,3 +67,74 @@ export function useDeleteOfficeCourse() {
     },
   })
 }
+
+// ───── El-Kedseen 2026-12-10: course money — محاسب الكورسات ─────
+
+export type CoursePayment = {
+  id: string
+  payerName: string
+  payerPhone: string | null
+  amount: number
+  currency: string
+  isRefund: boolean
+  paidAt: string
+  notes: string | null
+  receiptUrl: string | null
+  recordedByName: string
+}
+
+export type CoursePayments = {
+  items: CoursePayment[]
+  totalPaid: number
+  totalRefunded: number
+  net: number
+  paymentsCount: number
+}
+
+export type RecordCoursePaymentPayload = {
+  payerName: string
+  payerPhone?: string
+  amount: number
+  isRefund: boolean
+  paidOn?: string
+  notes?: string
+  receipt?: File
+}
+
+const paymentsKey = (id: string) => [...keys.all, 'payments', id] as const
+
+export function useCoursePayments(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: paymentsKey(id),
+    queryFn: () => httpClient.get<CoursePayments>(`/api/office/courses/${id}/payments`),
+    enabled,
+  })
+}
+
+function usePaymentsMutation<TVars>(id: string, fn: (vars: TVars) => Promise<CoursePayments>) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: (data) => {
+      queryClient.setQueryData(paymentsKey(id), data)
+      // The accounts table and its totals read the same money.
+      void queryClient.invalidateQueries({ queryKey: ['officeAccounts'] })
+    },
+  })
+}
+
+export const useRecordCoursePayment = (id: string) =>
+  usePaymentsMutation(id, (p: RecordCoursePaymentPayload) => {
+    const form = new FormData()
+    form.append('PayerName', p.payerName)
+    if (p.payerPhone) form.append('PayerPhone', p.payerPhone)
+    form.append('Amount', String(p.amount))
+    form.append('IsRefund', String(p.isRefund))
+    if (p.paidOn) form.append('PaidOn', p.paidOn)
+    if (p.notes) form.append('Notes', p.notes)
+    if (p.receipt) form.append('Receipt', p.receipt)
+    return httpClient.post<CoursePayments>(`/api/office/courses/${id}/payments`, form)
+  })
+
+export const useDeleteCoursePayment = (id: string) =>
+  usePaymentsMutation(id, (paymentId: string) => httpClient.delete<CoursePayments>(`/api/office/courses/${id}/payments/${paymentId}`))

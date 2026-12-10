@@ -217,9 +217,13 @@ export default function OfficeAccountsPage() {
                         )}
                       </td>
                       <td className="px-4 py-3">
-                        <Button variant="secondary" size="sm" onClick={() => void preview.open(item.receiptUrl)}>
-                          {isRefund ? t('viewTransferAction') : t('viewReceiptAction')}
-                        </Button>
+                        {item.receiptUrl ? (
+                          <Button variant="secondary" size="sm" onClick={() => void preview.open(item.receiptUrl)}>
+                            {isRefund ? t('viewTransferAction') : t('viewReceiptAction')}
+                          </Button>
+                        ) : (
+                          <span className="text-xs text-content-tertiary">من غير إيصال</span>
+                        )}
                       </td>
                     </tr>
                   )
@@ -250,9 +254,13 @@ export default function OfficeAccountsPage() {
                     <span>{t('columnDate')}</span>
                     <span>{item.paidAt ? formatDateTime(item.paidAt) : '—'}</span>
                   </div>
-                  <Button variant="secondary" size="sm" className="self-start" onClick={() => void preview.open(item.receiptUrl)}>
-                    {isRefund ? t('viewTransferAction') : t('viewReceiptAction')}
-                  </Button>
+                  {item.receiptUrl ? (
+                    <Button variant="secondary" size="sm" className="self-start" onClick={() => void preview.open(item.receiptUrl)}>
+                      {isRefund ? t('viewTransferAction') : t('viewReceiptAction')}
+                    </Button>
+                  ) : (
+                    <span className="text-xs text-content-tertiary">من غير إيصال</span>
+                  )}
                 </Card>
               )
             })}

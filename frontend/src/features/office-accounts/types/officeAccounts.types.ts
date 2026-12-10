@@ -1,12 +1,14 @@
 /** Mirrors Tawzeef-Api/src/Tawzeef.Application/Features/Accounts/AccountsDtos.cs. */
 
 /** 2026-12-08: money in (job-ad / commercial-ad payment) or money out (refund). */
-export type AccountsEntryKind = 'JobAdPayment' | 'CommercialAdPayment' | 'Refund' | 'CvTopUp'
+/** CoursePayment (El-Kedseen 2026-12-10): money for an office course; a course refund is a Refund
+ * with adKind 'Course'. */
+export type AccountsEntryKind = 'JobAdPayment' | 'CommercialAdPayment' | 'Refund' | 'CvTopUp' | 'CoursePayment'
 
 export type AccountsPaymentListItem = {
   id: string
   kind: AccountsEntryKind
-  adKind: 'Job' | 'Commercial'
+  adKind: 'Job' | 'Commercial' | 'Course'
   adTitle: string
   employerDisplayName: string
   /** Negative for a refund. */
@@ -15,6 +17,7 @@ export type AccountsPaymentListItem = {
   paidAt: string | null
   /** Who confirmed the payment / made the refund. */
   recordedByName: string
+  /** Empty when a course payment was recorded without a receipt photo. */
   receiptUrl: string
   refundPercent: number | null
   /** Paid at a price that's no longer the package's current one (2026-12-03). */
