@@ -14,6 +14,10 @@ export type OfficeProfile = {
    * (front desk vs. accounts) — shown to the employer/advertiser once their ad is approved and
    * awaiting payment, both in the approval notification and on the ad's own detail page. */
   paymentContactPhone: string | null
+  /** El-Kedseen 2026-12-10: working hours, Egypt time, whole hours (start inclusive, end
+   * exclusive; 24 = midnight) — set by the service manager only. */
+  workingHoursStart: number
+  workingHoursEnd: number
   status: 'Active' | 'Inactive'
   logoUrl: string | null
 }
@@ -27,4 +31,9 @@ export type UpdateOfficeProfilePayload = {
   phone?: string
   email?: string
   paymentContactPhone?: string
+}
+
+export type UpdateOfficeWorkingHoursPayload = {
+  startHour: number
+  endHour: number
 }

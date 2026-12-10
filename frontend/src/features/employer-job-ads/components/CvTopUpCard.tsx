@@ -9,6 +9,8 @@ import { formatNumber } from '@/shared/lib/formatNumber'
 import { describeTopUp, formatCvLimit as limitText, formatMoney as money } from '@/shared/lib/cvTopUps'
 import { CvTopUpStatusBadge as TopUpStatusBadge } from '@/shared/ui/CvTopUpStatusBadge'
 import { useCancelCvTopUp, useCvTopUps, useRequestCvTopUp } from '../api/employerJobAds.queries'
+import { OfficeHoursNotice } from '@/shared/ui/OfficeHoursNotice'
+import { useAfterHoursToast } from '@/shared/lib/officeHours'
 
 function errorMessage(error: unknown): string | undefined {
   return error instanceof ApiError ? error.messages[0] : undefined
@@ -24,6 +26,8 @@ export function CvTopUpCard({ adId }: { adId: string }) {
   const { data, isLoading } = useCvTopUps(adId)
   const request = useRequestCvTopUp(adId)
   const cancel = useCancelCvTopUp(adId)
+  // El-Kedseen 2026-12-10: the office confirms requests only during its working hours.
+  const warnAfterHours = useAfterHoursToast()
   const [packageId, setPackageId] = useState<string | null>(null)
   const [count, setCount] = useState('5')
 
@@ -69,6 +73,8 @@ export function CvTopUpCard({ adId }: { adId: string }) {
       ) : !data.canRequest ? (
         data.reason && <p className="text-sm text-text-muted">{data.reason}</p>
       ) : (
+        <div className="flex flex-col gap-4">
+        <OfficeHoursNotice />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {data.upgrades.length > 0 && (
             <div className="flex flex-col gap-2 rounded-md border border-border-primary bg-surface p-3">
@@ -111,7 +117,12 @@ export function CvTopUpCard({ adId }: { adId: string }) {
                   selected &&
                   request.mutate(
                     { kind: 'PackageUpgrade', toPackageId: selected.packageId },
-                    { onSuccess: () => toast.success('طلب الترقية اتبعت للمكتب.') },
+                    {
+                      onSuccess: () => {
+                        toast.success('طلب الترقية اتبعت للمكتب.')
+                        warnAfterHours()
+                      },
+                    },
                   )
                 }
               >
@@ -146,7 +157,12 @@ export function CvTopUpCard({ adId }: { adId: string }) {
                 onClick={() =>
                   request.mutate(
                     { kind: 'ExtraCvs', extraCvCount: extraCount },
-                    { onSuccess: () => toast.success('طلب الـ CVs الزيادة اتبعت للمكتب.') },
+                    {
+                      onSuccess: () => {
+                        toast.success('طلب الـ CVs الزيادة اتبعت للمكتب.')
+                        warnAfterHours()
+                      },
+                    },
                   )
                 }
               >
@@ -154,6 +170,7 @@ export function CvTopUpCard({ adId }: { adId: string }) {
               </Button>
             </div>
           )}
+        </div>
         </div>
       )}
       {errorMessage(request.error) && <p className="text-sm text-danger">{errorMessage(request.error)}</p>}

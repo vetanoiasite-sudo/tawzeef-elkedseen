@@ -21,6 +21,8 @@ import { QueryErrorState } from '@/shared/ui/QueryErrorState'
 import { formatDate } from '@/shared/lib/arabicDates'
 import { PaymentDeadlineNotice } from '@/shared/ui/PaymentDeadlineNotice'
 import { CvTopUpCard } from '../components/CvTopUpCard'
+import { OfficeHoursNotice } from '@/shared/ui/OfficeHoursNotice'
+import { useAfterHoursToast } from '@/shared/lib/officeHours'
 
 function errorMessage(error: unknown): string | undefined {
   return error instanceof ApiError ? error.messages[0] : undefined
@@ -38,6 +40,8 @@ export default function JobAdDetailPage() {
   const submit = useSubmitJobAd(adId)
   const close = useCloseJobAd(adId)
   const renew = useRenewJobAd(adId)
+  // El-Kedseen 2026-12-10: warn when the ad goes to the office outside its working hours.
+  const warnAfterHours = useAfterHoursToast()
 
   if (loadError) return <QueryErrorState error={loadError} backTo="/employer/job-advertisements" />
 
@@ -62,11 +66,20 @@ export default function JobAdDetailPage() {
       {isEditing ? (
         <Card className="flex flex-col gap-5">
           <PageHeader title={ad.title} />
+          {/* Editing a live ad sends it back to the office for review. */}
+          {ad.status === 'Published' && <OfficeHoursNotice />}
           <JobAdForm
             ad={ad}
             isSubmitting={update.isPending}
             submitError={errorMessage(update.error)}
-            onSubmit={(values) => update.mutate(values, { onSuccess: () => setIsEditing(false) })}
+            onSubmit={(values) =>
+              update.mutate(values, {
+                onSuccess: () => {
+                  if (ad.status === 'Published') warnAfterHours()
+                  setIsEditing(false)
+                },
+              })
+            }
           />
           <Button variant="ghost" onClick={() => setIsEditing(false)} className="self-start">
             {t('cancelAction')}
@@ -172,6 +185,8 @@ export default function JobAdDetailPage() {
           {/* 2026-12-09: see more CVs — upgrade the package or buy extra CVs (paid ads only). */}
           {ad.payment && <CvTopUpCard adId={ad.id} />}
 
+          {canSubmit && <OfficeHoursNotice />}
+
           <div className="flex flex-wrap gap-3 border-t border-surface-muted pt-5">
             {canSubmit && (
               <Button
@@ -179,7 +194,7 @@ export default function JobAdDetailPage() {
                 disabled={submit.isPending}
                 loading={submit.isPending}
                 loadingText="جارِ الإرسال..."
-                onClick={() => submit.mutate()}
+                onClick={() => submit.mutate(undefined, { onSuccess: () => warnAfterHours() })}
               >
                 {t('submitForReview')}
               </Button>

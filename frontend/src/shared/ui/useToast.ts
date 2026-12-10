@@ -9,5 +9,6 @@ export function useToast() {
   return {
     success: (message: string) => show(message, 'success'),
     error: (message: string) => show(message, 'error'),
+    warning: (message: string) => show(message, 'warning'),
   }
 }

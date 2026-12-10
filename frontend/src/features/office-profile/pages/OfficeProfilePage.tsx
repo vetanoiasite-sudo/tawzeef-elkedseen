@@ -5,6 +5,7 @@ import { useToast } from '@/shared/ui/useToast'
 import { OfficeLogoUploadCard } from '../components/OfficeLogoUploadCard'
 import { OfficeProfileCompletionForm } from '../components/OfficeProfileCompletionForm'
 import { OfficeProfileSummaryCard } from '../components/OfficeProfileSummaryCard'
+import { OfficeWorkingHoursCard } from '../components/OfficeWorkingHoursCard'
 import { useMyOffice, useUpdateMyOffice, useUploadMyOfficeLogo } from '../api/officeProfile.queries'
 import type { OfficeProfileFormValues } from '../schemas/officeProfile.schema'
 import { useAccess } from '@/shared/auth/useAccess'
@@ -66,6 +67,9 @@ export default function OfficeProfilePage() {
       <PageHeader title={t('pageTitle')} />
 
       {!isEditing && <OfficeProfileSummaryCard office={office} onEdit={() => setIsEditing(true)} />}
+
+      {/* El-Kedseen 2026-12-10: working hours — set by the service manager. */}
+      {!isEditing && <OfficeWorkingHoursCard key={`${office.workingHoursStart}-${office.workingHoursEnd}`} office={office} />}
 
       {isEditing && (
         <section className="flex flex-col gap-4">

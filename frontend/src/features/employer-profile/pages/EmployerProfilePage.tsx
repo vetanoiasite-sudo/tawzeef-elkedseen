@@ -29,6 +29,8 @@ import {
 import { Button } from '@/shared/ui/Button'
 import { LoadingState } from '@/shared/ui/LoadingState'
 import { QueryErrorState } from '@/shared/ui/QueryErrorState'
+import { OfficeHoursNotice } from '@/shared/ui/OfficeHoursNotice'
+import { useAfterHoursToast } from '@/shared/lib/officeHours'
 
 function errorMessage(error: unknown): string | undefined {
   return error instanceof ApiError ? error.messages[0] : undefined
@@ -43,6 +45,8 @@ export default function EmployerProfilePage() {
   const uploadDocument = useUploadEmployerDocument()
   const uploadLogo = useUploadEmployerLogo()
   const submitForReview = useSubmitEmployerProfileForReview()
+  // El-Kedseen 2026-12-10: warn when something goes to the office outside its working hours.
+  const warnAfterHours = useAfterHoursToast()
   // View-first, edit-on-demand (confirmed 2026-11-25 user report — same gap as the job seeker's
   // own profile: there was no read-only profile page, only the edit form shown straight away).
   const [isEditing, setIsEditing] = useState(false)
@@ -74,13 +78,15 @@ export default function EmployerProfilePage() {
         onSuccess: () => {
           setIsEditing(false)
           toast.success(t('saveSuccess'))
+          // Editing an approved company sends it back to the office for review.
+          if (offices?.[0]?.verificationStatus === 'Approved') warnAfterHours()
         },
       },
     )
   }
 
   function handleUpload(documentType: EmployerDocumentTypeCode, file: File) {
-    uploadDocument.mutate({ documentType, file })
+    uploadDocument.mutate({ documentType, file }, { onSuccess: () => warnAfterHours() })
   }
 
   const presentTypes = new Set(profile.documents.map((d) => d.documentType))
@@ -160,11 +166,19 @@ export default function EmployerProfilePage() {
             </ul>
             {hasPendingOffice && (
               <div className="flex flex-col gap-2 border-t border-border-primary pt-4">
+                <OfficeHoursNotice />
                 <Button
                   disabled={!canSubmit || submitForReview.isPending}
                   loading={submitForReview.isPending}
                   loadingText="جارِ الإرسال..."
-                  onClick={() => submitForReview.mutate(undefined, { onSuccess: () => toast.success(t('submitSuccess')) })}
+                  onClick={() =>
+                    submitForReview.mutate(undefined, {
+                      onSuccess: () => {
+                        toast.success(t('submitSuccess'))
+                        warnAfterHours()
+                      },
+                    })
+                  }
                 >
                   {t('submitForReview')}
                 </Button>
@@ -224,6 +238,7 @@ export default function EmployerProfilePage() {
           </span>
           {t('documentsSection')}
         </h2>
+        <OfficeHoursNotice />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {requiredTypes.map((type) => (
             <EmployerDocumentUploadCard

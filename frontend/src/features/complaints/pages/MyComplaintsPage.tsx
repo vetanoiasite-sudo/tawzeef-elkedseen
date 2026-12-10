@@ -11,6 +11,8 @@ import { EmptyState } from '@/shared/ui/EmptyState'
 import { LoadingState } from '@/shared/ui/LoadingState'
 import { StatusTag } from '@/shared/ui/StatusTag'
 import { formatDate } from '@/shared/lib/arabicDates'
+import { OfficeHoursNotice } from '@/shared/ui/OfficeHoursNotice'
+import { useAfterHoursToast } from '@/shared/lib/officeHours'
 
 function errorMessage(error: unknown): string | undefined {
   return error instanceof ApiError ? error.messages[0] : undefined
@@ -22,6 +24,8 @@ export default function MyComplaintsPage() {
 
   const { data, isLoading } = useMyComplaints(0, 20)
   const createComplaint = useCreateComplaint()
+  // El-Kedseen 2026-12-10: the office reviews complaints only during its working hours.
+  const warnAfterHours = useAfterHoursToast()
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-8">
@@ -37,12 +41,19 @@ export default function MyComplaintsPage() {
         }
       />
 
+      {showForm && <OfficeHoursNotice />}
+
       {showForm && (
         <ComplaintForm
           isSubmitting={createComplaint.isPending}
           submitError={errorMessage(createComplaint.error)}
           onSubmit={(values) =>
-            createComplaint.mutate(values, { onSuccess: () => setShowForm(false) })
+            createComplaint.mutate(values, {
+              onSuccess: () => {
+                setShowForm(false)
+                warnAfterHours()
+              },
+            })
           }
           onCancel={() => setShowForm(false)}
         />

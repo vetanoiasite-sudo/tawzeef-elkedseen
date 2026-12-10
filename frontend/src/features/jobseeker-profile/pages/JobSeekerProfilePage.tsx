@@ -37,6 +37,8 @@ import {
 import { Button } from '@/shared/ui/Button'
 import { LoadingState } from '@/shared/ui/LoadingState'
 import { QueryErrorState } from '@/shared/ui/QueryErrorState'
+import { OfficeHoursNotice } from '@/shared/ui/OfficeHoursNotice'
+import { useAfterHoursToast } from '@/shared/lib/officeHours'
 
 function errorMessage(error: unknown): string | undefined {
   return error instanceof ApiError ? error.messages[0] : undefined
@@ -55,6 +57,12 @@ export default function JobSeekerProfilePage() {
   const uploadDocument = useUploadJobSeekerDocument()
   const uploadPhoto = useUploadJobSeekerPhoto()
   const submitForReview = useSubmitJobSeekerProfileForReview()
+  // El-Kedseen 2026-12-10: warn when something goes to the office outside its working hours —
+  // not for the office's own data entry (embedded), which is the office itself.
+  const afterHours = useAfterHoursToast()
+  const warnAfterHours = () => {
+    if (!embedded) afterHours()
+  }
   const [cvSuggestions, setCvSuggestions] = useState<
     { jobTitle?: string | null; yearsOfExperience?: number | null } | undefined
   >()
@@ -112,6 +120,8 @@ export default function JobSeekerProfilePage() {
           }
           setIsEditing(false)
           toast.success(t('saveSuccess'))
+          // Editing an approved profile sends it back to the office for review.
+          if (offices?.[0]?.reviewStatus === 'Approved') warnAfterHours()
         },
       },
     )
@@ -122,6 +132,7 @@ export default function JobSeekerProfilePage() {
       { documentType, file },
       {
         onSuccess: (document) => {
+          warnAfterHours()
           if (
             documentType === 'Cv' &&
             (document.suggestedJobTitle || document.suggestedYearsOfExperience != null)
@@ -178,11 +189,19 @@ export default function JobSeekerProfilePage() {
       </ul>
       {hasPendingOffice && (
         <div className="flex flex-col gap-2 border-t border-border-primary pt-4">
+          {!embedded && <OfficeHoursNotice />}
           <Button
             disabled={!canSubmit || submitForReview.isPending}
             loading={submitForReview.isPending}
             loadingText="جارِ الإرسال..."
-            onClick={() => submitForReview.mutate(undefined, { onSuccess: () => toast.success(t('submitSuccess')) })}
+            onClick={() =>
+              submitForReview.mutate(undefined, {
+                onSuccess: () => {
+                  toast.success(t('submitSuccess'))
+                  warnAfterHours()
+                },
+              })
+            }
           >
             {t('submitForReview')}
           </Button>
@@ -253,6 +272,7 @@ export default function JobSeekerProfilePage() {
           </span>
           {t('documentsUploadSection')}
         </h2>
+        {!embedded && <OfficeHoursNotice />}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {ALL_DOCUMENT_TYPES.map((type) => (
             <DocumentUploadCard

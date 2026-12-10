@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type ToastVariant = 'success' | 'error'
+export type ToastVariant = 'success' | 'error' | 'warning'
 
 export type ToastItem = {
   id: string
@@ -9,6 +9,8 @@ export type ToastItem = {
 }
 
 const AUTO_DISMISS_MS = 3500
+// A warning carries a sentence to read (e.g. "review starts at 8 AM" — El-Kedseen 2026-12-10).
+const WARNING_DISMISS_MS = 8000
 
 type ToastState = {
   toasts: ToastItem[]
@@ -26,7 +28,7 @@ export const useToastStore = create<ToastState>((set, get) => ({
   show: (message, variant = 'success') => {
     const id = crypto.randomUUID()
     set((state) => ({ toasts: [...state.toasts, { id, message, variant }] }))
-    setTimeout(() => get().dismiss(id), AUTO_DISMISS_MS)
+    setTimeout(() => get().dismiss(id), variant === 'warning' ? WARNING_DISMISS_MS : AUTO_DISMISS_MS)
   },
   dismiss: (id) => set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) })),
 }))

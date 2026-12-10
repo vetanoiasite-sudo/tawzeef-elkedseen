@@ -44,6 +44,8 @@ import type {
   JobSeekerJobDataFormValues,
   JobSeekerPersonalDataFormValues,
 } from '../schemas/auth.schemas'
+import { OfficeHoursNotice } from '@/shared/ui/OfficeHoursNotice'
+import { useAfterHoursToast } from '@/shared/lib/officeHours'
 
 function errorMessage(error: unknown): string | undefined {
   return error instanceof ApiError ? error.messages[0] : undefined
@@ -93,6 +95,9 @@ export default function RegisterJobSeekerPage() {
   const uploadCourseCertificate = useUploadCourseCertificate()
   const createExperience = useCreateExperience()
   const submitForReview = useSubmitJobSeekerProfileForReview()
+  // El-Kedseen 2026-12-10: the file reaches the office at the end of sign-up — warn outside its
+  // working hours.
+  const warnAfterHours = useAfterHoursToast()
 
   async function handleRequestOtp(values: { email: string }) {
     setEmailCheckError(undefined)
@@ -287,7 +292,10 @@ export default function RegisterJobSeekerPage() {
           const allPresent = REQUIRED_DOCUMENT_TYPES.every((type) => uploadedTypes.has(type))
           if (allPresent) {
             submitForReview.mutate(undefined, {
-              onSuccess: () => void navigate('/dashboard', { replace: true }),
+              onSuccess: () => {
+                warnAfterHours()
+                void navigate('/dashboard', { replace: true })
+              },
               onError: (error) => {
                 toast.error(errorMessage(error) ?? t('auth:profileDataSaveFailed'))
                 void navigate('/dashboard', { replace: true })
@@ -371,6 +379,8 @@ export default function RegisterJobSeekerPage() {
           }}
         />
       )}
+
+      {step === 'job-data' && <OfficeHoursNotice className="mb-4" />}
 
       {step === 'job-data' && (
         <JobDataStep

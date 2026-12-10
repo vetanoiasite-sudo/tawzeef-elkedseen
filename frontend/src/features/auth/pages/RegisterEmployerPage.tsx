@@ -27,6 +27,8 @@ import { OtpStep } from '../components/OtpStep'
 import { REGISTRATION_STEPS_WITH_DOCUMENTS, RegistrationStepper } from '../components/RegistrationStepper'
 import { TermsStep } from '../components/TermsStep'
 import type { EmployerDetailsFormValues } from '../schemas/auth.schemas'
+import { OfficeHoursNotice } from '@/shared/ui/OfficeHoursNotice'
+import { useAfterHoursToast } from '@/shared/lib/officeHours'
 
 function errorMessage(error: unknown): string | undefined {
   return error instanceof ApiError ? error.messages[0] : undefined
@@ -55,6 +57,9 @@ export default function RegisterEmployerPage() {
   const registerEmployer = useRegisterEmployer()
   const uploadDocument = useUploadEmployerDocument()
   const submitForReview = useSubmitEmployerProfileForReview()
+  // El-Kedseen 2026-12-10: the file reaches the office at the end of sign-up — warn outside its
+  // working hours.
+  const warnAfterHours = useAfterHoursToast()
 
   function handleRequestOtp(values: { email: string }) {
     requestEmailOtp.mutate(
@@ -121,7 +126,10 @@ export default function RegisterEmployerPage() {
           const allPresent = requiredTypes.every((type) => stagedDocuments[type])
           if (allPresent) {
             submitForReview.mutate(undefined, {
-              onSuccess: () => void navigate('/employer/dashboard', { replace: true }),
+              onSuccess: () => {
+                warnAfterHours()
+                void navigate('/employer/dashboard', { replace: true })
+              },
               onError: () => void navigate('/employer/dashboard', { replace: true }),
             })
           } else {
@@ -203,6 +211,8 @@ export default function RegisterEmployerPage() {
           onBack={() => setStep('terms')}
         />
       )}
+
+      {step === 'details' && <OfficeHoursNotice className="mb-4" />}
 
       {step === 'details' && (
         <EmployerDetailsStep

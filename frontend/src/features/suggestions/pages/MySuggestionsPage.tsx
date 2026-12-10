@@ -11,6 +11,8 @@ import { EmptyState } from '@/shared/ui/EmptyState'
 import { LoadingState } from '@/shared/ui/LoadingState'
 import { StatusTag } from '@/shared/ui/StatusTag'
 import { formatDate } from '@/shared/lib/arabicDates'
+import { OfficeHoursNotice } from '@/shared/ui/OfficeHoursNotice'
+import { useAfterHoursToast } from '@/shared/lib/officeHours'
 
 function errorMessage(error: unknown): string | undefined {
   return error instanceof ApiError ? error.messages[0] : undefined
@@ -23,6 +25,8 @@ export default function MySuggestionsPage() {
 
   const { data, isLoading } = useMySuggestions(0, 20)
   const create = useCreateSuggestion()
+  // El-Kedseen 2026-12-10: the office reads suggestions only during its working hours.
+  const warnAfterHours = useAfterHoursToast()
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-8">
@@ -40,6 +44,7 @@ export default function MySuggestionsPage() {
 
       {showForm && (
         <Card className="flex flex-col gap-3">
+          <OfficeHoursNotice />
           <TextArea
             id="content"
             rows={4}
@@ -63,6 +68,7 @@ export default function MySuggestionsPage() {
                     onSuccess: () => {
                       setShowForm(false)
                       setContent('')
+                      warnAfterHours()
                     },
                   },
                 )

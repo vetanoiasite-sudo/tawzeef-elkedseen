@@ -37,6 +37,7 @@ function ToastCard({ toast, onDismiss }: { toast: ToastItem; onDismiss: () => vo
   }, [])
 
   const isError = toast.variant === 'error'
+  const isWarning = toast.variant === 'warning'
 
   return (
     <div
@@ -44,10 +45,10 @@ function ToastCard({ toast, onDismiss }: { toast: ToastItem; onDismiss: () => vo
         'pointer-events-auto flex max-w-sm items-center gap-2.5 rounded-200 border bg-white px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.12)]',
         'transition-[opacity,transform] duration-300 ease-out',
         visible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
-        isError ? 'border-danger/20' : 'border-success/20',
+        isError ? 'border-danger/20' : isWarning ? 'border-warning/30' : 'border-success/20',
       )}
     >
-      {isError ? <ErrorIcon /> : <SuccessIcon />}
+      {isError ? <ErrorIcon /> : isWarning ? <WarningIcon /> : <SuccessIcon />}
       <p className="text-[14px] font-bold text-content-primary">{toast.message}</p>
       <button
         type="button"
@@ -77,6 +78,15 @@ function ErrorIcon() {
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-danger">
       <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.8" />
       <path d="M12 7.5v6M12 16.5h.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function WarningIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-warning">
+      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

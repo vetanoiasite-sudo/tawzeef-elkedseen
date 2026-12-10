@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { officeProfileApi } from './officeProfile.api'
 import { officeProfileKeys } from './officeProfile.keys'
 import { authKeys } from '@/features/auth'
+import { officeHoursKey } from '@/shared/lib/officeHours'
 
 export function useMyOffice() {
   return useQuery({
@@ -30,3 +31,14 @@ export function useUploadMyOfficeLogo() {
   })
 }
 
+
+export function useUpdateOfficeWorkingHours() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: officeProfileApi.updateWorkingHours,
+    onSuccess: (data) => {
+      queryClient.setQueryData(officeHoursKey, data)
+      void queryClient.invalidateQueries({ queryKey: officeProfileKeys.myOffice() })
+    },
+  })
+}

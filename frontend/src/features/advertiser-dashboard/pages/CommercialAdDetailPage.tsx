@@ -17,6 +17,8 @@ import { Button } from '@/shared/ui/Button'
 import { StatusTag } from '@/shared/ui/StatusTag'
 import { LoadingState } from '@/shared/ui/LoadingState'
 import { formatDate } from '@/shared/lib/arabicDates'
+import { OfficeHoursNotice } from '@/shared/ui/OfficeHoursNotice'
+import { useAfterHoursToast } from '@/shared/lib/officeHours'
 
 function errorMessage(error: unknown): string | undefined {
   return error instanceof ApiError ? error.messages[0] : undefined
@@ -31,6 +33,8 @@ export default function CommercialAdDetailPage() {
   const { data: ad, isLoading, error } = useMyCommercialAdDetail(adId)
   const submit = useSubmitCommercialAd(adId)
   const update = useUpdateCommercialAd(adId)
+  // El-Kedseen 2026-12-10: warn when the ad goes to the office outside its working hours.
+  const warnAfterHours = useAfterHoursToast()
   const [isEditing, setIsEditing] = useState(false)
   const imageSrc = useAuthenticatedImage(ad?.imageUrl)
 
@@ -137,6 +141,7 @@ export default function CommercialAdDetailPage() {
 
         {ad.status === 'Draft' && !isEditing && (
           <div className="flex flex-col gap-2">
+            <OfficeHoursNotice />
             <Button
               variant="primary"
               className="self-start"
@@ -144,7 +149,12 @@ export default function CommercialAdDetailPage() {
               loading={submit.isPending}
               loadingText={t('submittingAction', { defaultValue: 'جارِ الإرسال...' })}
               onClick={() =>
-                submit.mutate(undefined, { onSuccess: () => toast.success(t('submitSuccess')) })
+                submit.mutate(undefined, {
+                  onSuccess: () => {
+                    toast.success(t('submitSuccess'))
+                    warnAfterHours()
+                  },
+                })
               }
             >
               {t('submitAction')}
