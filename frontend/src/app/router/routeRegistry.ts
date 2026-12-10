@@ -25,6 +25,8 @@ import { officeJobAdsReviewRoutes } from '@/features/office-job-ads-review'
 import { officeJobSeekerReviewRoutes } from '@/features/office-jobseeker-review'
 import { officeProfileRoutes } from '@/features/office-profile'
 import { officeReportsRoutes } from '@/features/office-reports'
+import { coursesRoutes } from '@/features/courses'
+import { officeCoursesRoutes } from '@/features/office-courses'
 import { officeSuggestionsReviewRoutes } from '@/features/office-suggestions-review'
 import { officeUserProfileRoutes } from '@/features/office-user-profile'
 import { officeUsersRoutes } from '@/features/office-users'
@@ -78,4 +80,6 @@ export const routeRegistry: AppRouteDef[] = [
   ...cooperatingCompaniesRoutes,
   ...officeAccountsRoutes,
   ...officeReportsRoutes,
+  ...coursesRoutes,
+  ...officeCoursesRoutes,
 ]

@@ -13,12 +13,16 @@ import { Reveal } from '@/shared/ui/Reveal'
 import { HomeAdCarousel } from '../components/HomeAdCarousel'
 import { JobTermsChips } from '@/shared/ui/JobTermsChips'
 import { formatNumber } from '@/shared/lib/formatNumber'
+import { usePublicCourses } from '@/features/courses'
+import { CourseCard } from '@/shared/ui/CourseCard'
 
 export default function HomePage() {
   return (
     <div className="flex flex-col">
       <HeroSearch />
       <LatestJobs />
+      {/* El-Kedseen 2026-12-10: the office's next courses (hidden while there are none). */}
+      <UpcomingCourses />
       {/* Paid commercial ads (Homepage placement) in one rotating slider — never two
        *  blocks stacked under each other (confirmed 2026-11-30). Renders nothing if both are empty. */}
       <HomeAdCarousel />
@@ -287,6 +291,35 @@ function LatestJobs() {
           ))}
         </Reveal>
       )}
+    </section>
+  )
+}
+
+function UpcomingCourses() {
+  const { data } = usePublicCourses({ pageIndex: 0, pageSize: 3 })
+  const courses = data?.items ?? []
+  if (courses.length === 0) return null
+
+  return (
+    <section className="w-full bg-surface-muted/50 px-4 py-16 sm:px-8 xl:px-16 2xl:px-24">
+      <Reveal>
+        <SectionHeader
+          title="كورسات جاية"
+          action={
+            <Link
+              to="/courses"
+              className="text-[14px] font-bold text-brand underline underline-offset-4 decoration-2 hover:text-brand-hover hover:decoration-brand-hover"
+            >
+              كل الكورسات
+            </Link>
+          }
+        />
+      </Reveal>
+      <Reveal delayMs={100} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {courses.map((course) => (
+          <CourseCard key={course.id} course={course} to={`/courses/${course.id}`} />
+        ))}
+      </Reveal>
     </section>
   )
 }

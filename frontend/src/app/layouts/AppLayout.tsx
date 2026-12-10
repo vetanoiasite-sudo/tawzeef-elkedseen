@@ -196,6 +196,7 @@ function AppLayoutChrome() {
       officeCan('advertisementpayments.view') ||
       hasPermission('auditlogs.view') ||
       officeCan('reports.view') ||
+      officeCan('officecourses.view') ||
       officeCan('commercialadpackages.view') ||
       (user?.role === 'SuperAdmin' && hasPermission('platformsettings.view'))
     const showPersonalGroup = hasPermission('officeuserprofile.view')
@@ -230,6 +231,10 @@ function AppLayoutChrome() {
 
         <Link to="/jobs" className={linkClassName}>
           الوظائف
+        </Link>
+        {/* El-Kedseen 2026-12-10: the office's courses — open to everyone. */}
+        <Link to="/courses" className={linkClassName}>
+          الكورسات
         </Link>
         {user?.role === 'JobSeeker' && (
           <Link to="/profile" className={linkClassName}>
@@ -371,6 +376,11 @@ function AppLayoutChrome() {
             {t('auditLog:pageTitle')}
           </Link>
         )}
+        {officeCan('officecourses.view') && (
+          <Link to="/office/courses" className={linkClassName}>
+            كورسات المكتب
+          </Link>
+        )}
         {/* 2026-12-10: the office's period report as Excel (مدير الخدمة and أبونا). */}
         {officeCan('reports.view') && (
           <Link to="/office/reports" className={linkClassName}>
@@ -406,11 +416,20 @@ function AppLayoutChrome() {
   // Welcome text + logout move into the drawer footer below (every screen size now, not just
   // mobile) — the header itself only ever needs the sign-in CTA for an anonymous visitor.
   const sessionControls = isAuthenticated ? null : (
-    <Link to="/login" className="shrink-0">
-      <Button variant="primary" size="sm">
-        {t('auth:loginLink')}
-      </Button>
-    </Link>
+    <>
+      {/* El-Kedseen 2026-12-10: visitors reach the courses section without signing in. */}
+      <Link
+        to="/courses"
+        className={clsx('shrink-0 px-2 text-sm font-semibold transition-colors', overHero ? 'text-white hover:text-white/80' : 'text-content-primary hover:text-brand')}
+      >
+        الكورسات
+      </Link>
+      <Link to="/login" className="shrink-0">
+        <Button variant="primary" size="sm">
+          {t('auth:loginLink')}
+        </Button>
+      </Link>
+    </>
   )
 
   return (

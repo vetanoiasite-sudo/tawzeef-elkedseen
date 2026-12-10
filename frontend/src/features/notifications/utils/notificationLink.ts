@@ -31,6 +31,9 @@ export function getNotificationLink(
       return relatedType === 'JobApplication' ? `/my-applications/${relatedId}` : '/my-applications'
     case 'JobAdvertisement.NewInCategory':
       return `/jobs/${relatedId}`
+    // El-Kedseen 2026-12-10: a new office course — its public page.
+    case 'OfficeCourse.Published':
+      return `/courses/${relatedId}`
     case 'JobSeekerDocument.Approved':
     case 'JobSeekerDocument.Rejected':
     case 'JobSeekerProfile.Approved':
