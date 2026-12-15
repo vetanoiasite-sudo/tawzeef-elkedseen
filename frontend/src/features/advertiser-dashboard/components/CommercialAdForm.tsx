@@ -161,7 +161,7 @@ export function CommercialAdForm({
         variant="primary"
         disabled={isSubmitting || !isValid}
         loading={isSubmitting}
-        loadingText="جارِ الإنشاء..."
+        loadingText="جارِ الحفظ..."
         onClick={() =>
           image &&
           onSubmit({
@@ -172,7 +172,7 @@ export function CommercialAdForm({
           })
         }
       >
-        {t('createAction')}
+        {t('saveDraftAction')}
       </Button>
     </div>
   )
