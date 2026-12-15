@@ -66,7 +66,14 @@ export default function OfficeProfilePage() {
       <BackToHomeLink />
       <PageHeader title={t('pageTitle')} />
 
-      {!isEditing && <OfficeProfileSummaryCard office={office} onEdit={() => setIsEditing(true)} />}
+      {/* 2026-12-15 E2E: "تعديل" only for whoever has offices.edit (أبونا and other view-only
+          staff used to get an edit form the API then refused). */}
+      {!isEditing && (
+        <OfficeProfileSummaryCard
+          office={office}
+          onEdit={hasPermission('offices.edit') ? () => setIsEditing(true) : undefined}
+        />
+      )}
 
       {/* El-Kedseen 2026-12-10: working hours — set by the service manager. */}
       {!isEditing && <OfficeWorkingHoursCard key={`${office.workingHoursStart}-${office.workingHoursEnd}`} office={office} />}
