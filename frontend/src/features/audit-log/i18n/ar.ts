@@ -19,7 +19,7 @@ export const auditLogAr = {
     ResumeCooperation: 'استئناف التعاون',
     Downloaded: 'نزّل ملف Excel',
   },
-  emptyLog: 'لا يوجد سجل تدقيق مطابق',
+  emptyLog: 'مفيش سجل تدقيق مطابق',
   targetTypeFilterLabel: 'النوع',
   decisionTypeFilterLabel: 'الإجراء',
 }

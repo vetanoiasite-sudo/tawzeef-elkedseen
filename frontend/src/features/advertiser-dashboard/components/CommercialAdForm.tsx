@@ -6,6 +6,26 @@ import { Button } from '@/shared/ui/Button'
 import { useActiveCommercialAdPackages } from '../api/advertiserDashboard.queries'
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png']
+/** 2026-12-15 (product owner): same minimum the server enforces (ImageDimensions.cs). Checked here
+ * too so the advertiser hears it the moment they pick the file, not after submitting. */
+const MIN_WIDTH = 800
+const MIN_HEIGHT = 250
+
+function readImageSize(file: File): Promise<{ width: number; height: number } | null> {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file)
+    const img = new Image()
+    img.onload = () => {
+      resolve({ width: img.naturalWidth, height: img.naturalHeight })
+      URL.revokeObjectURL(url)
+    }
+    img.onerror = () => {
+      resolve(null)
+      URL.revokeObjectURL(url)
+    }
+    img.src = url
+  })
+}
 
 export function CommercialAdForm({
   isSubmitting,
@@ -37,9 +57,17 @@ export function CommercialAdForm({
       setImageError(t('imageTypeError'))
       return
     }
-    setImageError(undefined)
-    setImage(file)
-    setPreviewUrl(URL.createObjectURL(file))
+    void readImageSize(file).then((size) => {
+      if (size && (size.width < MIN_WIDTH || size.height < MIN_HEIGHT)) {
+        setImageError(
+          `الصورة صغيرة (${size.width}×${size.height}). أقل مقاس للإعلان ${MIN_WIDTH}×${MIN_HEIGHT} بكسل عشان تبان واضحة.`,
+        )
+        return
+      }
+      setImageError(undefined)
+      setImage(file)
+      setPreviewUrl(URL.createObjectURL(file))
+    })
   }
 
   const { data: packages } = useActiveCommercialAdPackages()
@@ -116,6 +144,9 @@ export function CommercialAdForm({
         <Button type="button" variant="secondary" className="self-start" onClick={() => fileInputRef.current?.click()}>
           {image ? t('replaceImage') : t('uploadImage')}
         </Button>
+        <p className="text-xs text-content-tertiary">
+          أقل مقاس {MIN_WIDTH}×{MIN_HEIGHT} بكسل، والأحسن صورة عريضة (زي 1600×500).
+        </p>
         {imageError && <p className="text-sm text-danger">{imageError}</p>}
         {previewUrl && (
           <div className="mt-2 aspect-[16/5] w-full max-w-sm overflow-hidden rounded-200 bg-surface-muted">

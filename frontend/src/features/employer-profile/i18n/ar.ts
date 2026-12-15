@@ -2,7 +2,7 @@ export const employerProfileAr = {
   pageTitle: 'ملف الشركة',
   dashboardTitle: 'لوحة التحكم',
   dashboardNav: 'لوحة التحكم',
-  dashboardGreeting: 'أهلًا بك، {{name}}',
+  dashboardGreeting: 'أهلًا بيك، {{name}}',
   profileStatusCard: 'حالة توثيق الشركة',
   completeProfileAction: 'استكمال ملف الشركة',
   viewProfileAction: 'عرض ملف الشركة',
@@ -11,7 +11,7 @@ export const employerProfileAr = {
   myJobAdsSection: 'إعلاناتك الوظيفية',
   createJobAdAction: 'إنشاء إعلان وظيفة جديد',
   viewAllJobAdsAction: 'عرض كل الإعلانات',
-  noJobAdsYet: 'لم تنشئ أي إعلان وظيفي بعد',
+  noJobAdsYet: 'لسه معملتش أي إعلان وظيفي',
   statusLabel: 'حالة التوثيق',
   rejectionReasonLabel: 'سبب الرفض',
   status: {
@@ -50,7 +50,7 @@ export const employerProfileAr = {
   companyEmailLabel: 'البريد الإلكتروني للشركة',
   companyPhoneLabel: 'رقم هاتف الشركة',
   save: 'حفظ',
-  saveSuccess: 'تم حفظ البيانات',
+  saveSuccess: 'البيانات اتحفظت',
   documentsSection: 'المستندات القانونية المطلوبة',
   documentType: {
     CommercialRegister: 'السجل التجاري',
@@ -88,13 +88,13 @@ export const employerProfileAr = {
   upload: 'رفع ملف',
   replace: 'استبدال الملف',
   viewFile: 'عرض الملف',
-  noFileUploaded: 'لم يتم رفع أي ملف بعد',
+  noFileUploaded: 'لسه مفيش ملف مرفوع',
   uploadHint: 'PDF أو JPG أو PNG أو Excel أو Word — حتى 2 ميجابايت',
   replacementPendingBadge: 'تم الاستبدال - قيد المراجعة',
   uploadPendingBadge: 'تم الرفع - قيد المراجعة',
   replacementBlocksApplyNote:
     'استبدال أي مستند بيرجّع حالة توثيق شركتك لـ"قيد المراجعة"، ومش هتقدر تنشر أي إعلان وظيفة لحد ما مكتب التوظيف يراجع الملف الجديد ويوافق عليه.',
   submitForReview: 'إرسال للمراجعة',
-  submitSuccess: 'تم إرسال الملف للمراجعة',
-  submitMissingDocs: 'ارفع كل المستندات المطلوبة أولًا',
+  submitSuccess: 'الملف اتبعت للمراجعة',
+  submitMissingDocs: 'ارفع كل المستندات المطلوبة الأول',
 }
