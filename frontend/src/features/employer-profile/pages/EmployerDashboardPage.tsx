@@ -19,6 +19,9 @@ export default function EmployerDashboardPage() {
   const user = useSessionStore((s) => s.user)
 
   const { data: offices, isLoading: officesLoading } = useMyEmployerOffices()
+  // El-Kedseen (2026-12-10): one office — its application and status, as stored.
+  const office = offices?.[0]
+  const officeStatus = office?.verificationStatus ?? 'NotSubmitted'
   const { hasPermission } = useAccess()
   const { data: ads, isLoading: adsLoading } = useMyJobAds({ pageIndex: 0, pageSize: 5 })
   const { data: publishedAds } = useMyJobAds({ status: 'Published', pageIndex: 0, pageSize: 1 })
@@ -37,30 +40,26 @@ export default function EmployerDashboardPage() {
           ) : (
             <>
               {(() => {
-                // El-Kedseen (2026-12-10): one office — its status, as stored.
-                const status = offices[0]?.verificationStatus ?? 'NotSubmitted'
+                const status = officeStatus
                 const label =
                   status === 'NotSubmitted'
                     ? t('employerProfile:officeNotSubmitted', { defaultValue: 'لسه متبعتش للمكتب' })
                     : t(`employerProfile:status.${status}`)
                 return <StatusTag domain="employerVerification" value={status} label={label} />
               })()}
-              {/* 2026-12-16: the rejection reason right on the dashboard, not only on the profile page. */}
-              {offices
-                .filter((o) => o.verificationStatus === 'Rejected' && o.rejectionReason)
-                .map((o) => (
-                  <p key={o.officeId} className="text-sm text-danger">
-                    {t('employerProfile:rejectionReasonLabel')}
-                    {offices.length > 1 ? ` (${o.officeName})` : ''}: {o.rejectionReason}
-                  </p>
-                ))}
+              {/* 2026-12-16: the office's rejection reason right on the dashboard, not only on the profile page. */}
+              {officeStatus === 'Rejected' && office?.rejectionReason && (
+                <p className="text-sm text-danger">
+                  {t('employerProfile:rejectionReasonLabel')}: {office.rejectionReason}
+                </p>
+              )}
               {/* The company profile is the owner's only (2026-12-08 — company staff don't see it). */}
               {hasPermission('employers.viewown') && (
                 <Link to="/company-profile" className="self-start">
                   <Button variant="secondary" size="sm">
-                    {offices.some((o) => o.verificationStatus === 'Rejected')
+                    {officeStatus === 'Rejected'
                       ? t('employerProfile:fixAndResubmitAction')
-                      : offices.every((o) => o.verificationStatus === 'NotSubmitted')
+                      : officeStatus === 'NotSubmitted'
                       ? t('employerProfile:completeProfileAction')
                       : t('employerProfile:viewProfileAction')}
                   </Button>

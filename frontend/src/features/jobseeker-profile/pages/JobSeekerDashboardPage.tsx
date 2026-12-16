@@ -21,6 +21,9 @@ export default function JobSeekerDashboardPage() {
   const user = useSessionStore((s) => s.user)
 
   const { data: offices, isLoading: officesLoading } = useMyJobSeekerOffices()
+  // El-Kedseen (2026-12-10): one office — its application and status, as stored.
+  const office = offices?.[0]
+  const officeStatus = office?.reviewStatus ?? 'NotSubmitted'
   const { data: applications } = useMyApplications({ pageIndex: 0, pageSize: 1 })
   const { data: jobs, isLoading: jobsLoading } = useJobSearch({ pageIndex: 0, pageSize: 6 })
 
@@ -40,28 +43,24 @@ export default function JobSeekerDashboardPage() {
           ) : (
             <>
               {(() => {
-                // El-Kedseen (2026-12-10): one office — its status, as stored.
-                const status = offices[0]?.reviewStatus ?? 'NotSubmitted'
+                const status = officeStatus
                 const label =
                   status === 'NotSubmitted'
                     ? t('jobSeekerProfile:officeNotSubmitted', { defaultValue: 'لسه متبعتش للمكتب' })
                     : t(`jobSeekerProfile:status.${status}`)
                 return <StatusTag domain="jobSeekerReview" value={status} label={label} />
               })()}
-              {/* 2026-12-16: the rejection reason right on the dashboard, not only on the profile page. */}
-              {offices
-                .filter((o) => o.reviewStatus === 'Rejected' && o.rejectionReason)
-                .map((o) => (
-                  <p key={o.officeId} className="text-sm text-danger">
-                    {t('jobSeekerProfile:rejectionReasonLabel')}
-                    {offices.length > 1 ? ` (${o.officeName})` : ''}: {o.rejectionReason}
-                  </p>
-                ))}
+              {/* 2026-12-16: the office's rejection reason right on the dashboard, not only on the profile page. */}
+              {officeStatus === 'Rejected' && office?.rejectionReason && (
+                <p className="text-sm text-danger">
+                  {t('jobSeekerProfile:rejectionReasonLabel')}: {office.rejectionReason}
+                </p>
+              )}
               <Link to="/profile" className="self-start">
                 <Button variant="secondary" size="sm">
-                  {offices.some((o) => o.reviewStatus === 'Rejected')
+                  {officeStatus === 'Rejected'
                     ? t('jobSeekerProfile:fixAndResubmitAction')
-                    : offices.every((o) => o.reviewStatus === 'NotSubmitted')
+                    : officeStatus === 'NotSubmitted'
                     ? t('jobSeekerProfile:completeProfileAction')
                     : t('jobSeekerProfile:viewProfileAction')}
                 </Button>
