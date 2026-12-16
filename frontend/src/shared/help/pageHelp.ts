@@ -685,7 +685,7 @@ export const PAGE_HELP: PageHelpEntry[] = [
     path: '/office/courses/:id',
     texts: {
       office: {
-        title: 'تعديل الكورس',
+        title: 'تفاصيل الكورس',
         points: [
           'عدّل أي بيانات ودوس "حفظ التعديلات".',
           'من "صور الكورس" تضيف صور أو تمسحها أو تختار الغلاف.',

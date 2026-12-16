@@ -41,6 +41,7 @@ export const authAr = {
   advertiserDisplayNameLabel: 'اسم الجهة المعلنة',
   emailLabel: 'البريد الإلكتروني',
   passwordLabel: 'كلمة المرور',
+  passwordRulesHint: '8 حروف على الأقل، وفيها حرف ورقم',
   confirmPasswordLabel: 'تأكيد كلمة المرور',
   createAccount: 'إنشاء الحساب',
   alreadyHaveAccount: 'عندك حساب؟',
