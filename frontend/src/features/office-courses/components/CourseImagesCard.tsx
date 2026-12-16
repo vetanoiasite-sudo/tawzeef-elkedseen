@@ -71,13 +71,13 @@ export function CourseImagesCard({ course, readOnly }: { course: OfficeCourse; r
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {course.images.map((img, i) => (
-            <div key={img.id} className={clsx('flex flex-col gap-1.5 rounded-200 border p-1.5', i === 0 ? 'border-brand' : 'border-border-primary')}>
+            <div key={img.id} className={clsx('flex min-w-0 flex-col gap-1.5 rounded-200 border p-1.5', i === 0 ? 'border-brand' : 'border-border-primary')}>
               <div className="relative aspect-[16/10] overflow-hidden rounded-100 bg-surface-muted">
                 <img src={courseImageSrc(img.url)!} alt="" className="size-full object-cover" />
                 {i === 0 && <span className="absolute start-1.5 top-1.5 rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">الغلاف</span>}
               </div>
               {!readOnly && (
-                <div className="flex gap-1">
+                <div className="flex flex-wrap gap-1">
                   {i !== 0 && (
                     <Button size="sm" variant="ghost" className="flex-1" disabled={cover.isPending} onClick={() => cover.mutate(img.id)}>
                       اجعلها الغلاف
