@@ -72,6 +72,10 @@ export type RegisterEmployerPayload = {
   hiringContactName: string
   hiringContactPhone: string
   hiringContactEmail?: string
+  governorate: string
+  city: string
+  address: string
+  businessActivity: string
   acceptTerms: boolean
 }
 

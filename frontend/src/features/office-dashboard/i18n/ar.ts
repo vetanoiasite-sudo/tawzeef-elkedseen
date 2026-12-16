@@ -35,5 +35,9 @@ export const officeDashboardAr = {
     jobAdPackages: 'باقات الإعلانات الوظيفية',
     commercialAdPackages: 'باقات الإعلانات التجارية',
     officeSettings: 'إعدادات المكتب',
+    dataEntry: 'الداتا إنتري',
+    reports: 'التقارير',
+    courses: 'كورسات المكتب',
+    myProfile: 'ملفي',
   },
 }
