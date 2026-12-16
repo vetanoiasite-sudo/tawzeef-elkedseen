@@ -175,6 +175,15 @@ export default function JobAdDetailPage() {
                   {t('paymentPaidAt')}: {formatDate(ad.payment.paidAt)}
                 </p>
               )}
+              {ad.payment.refund && (
+                <p className="text-sm font-semibold text-danger">
+                  {t('refundLine', {
+                    amount: ad.payment.refund.amount,
+                    currency: ad.payment.refund.currency,
+                    date: formatDate(ad.payment.refund.refundedAt),
+                  })}
+                </p>
+              )}
               <p className="text-sm text-text">
                 {t('cvQuotaLabel')}: {ad.cvViewsUsed}
                 {ad.cvViewLimit !== null ? ` / ${ad.cvViewLimit}` : ` (${t('cvQuotaUnlimited')})`}
@@ -183,7 +192,7 @@ export default function JobAdDetailPage() {
           )}
 
           {/* 2026-12-09: see more CVs — upgrade the package or buy extra CVs (paid ads only). */}
-          {ad.payment && <CvTopUpCard adId={ad.id} />}
+          {ad.payment && !ad.payment.refund && <CvTopUpCard adId={ad.id} />}
 
           {canSubmit && <OfficeHoursNotice />}
 

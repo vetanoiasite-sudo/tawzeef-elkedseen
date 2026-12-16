@@ -94,7 +94,8 @@ export default function OfficeCourseEditPage() {
                   إيقاف النشر
                 </Button>
               )}
-              {course.status === 'Published' && (
+              {/* 2026-12-16: a draft can be cancelled too — a course with money on it can't be deleted. */}
+              {course.status !== 'Cancelled' && (
                 <Button
                   variant="danger"
                   disabled={action.isPending}
@@ -117,6 +118,7 @@ export default function OfficeCourseEditPage() {
                         toast.success('الكورس اتمسح.')
                         void navigate('/office/courses', { replace: true })
                       },
+                      onError: (e) => toast.error(errorMessage(e) ?? 'حصلت مشكلة، حاول تاني.'),
                     })
                 }}
               >
