@@ -81,7 +81,7 @@ export default function JobSeekerProfilePage() {
     return <LoadingState />
   }
 
-  function handleSaveProfile(values: JobSeekerProfileFormValues) {
+  function handleSaveProfile(values: JobSeekerProfileFormValues, afterSave?: () => void) {
     const isFemale = values.gender === 'Female'
     updateProfile.mutate(
       {
@@ -126,6 +126,7 @@ export default function JobSeekerProfilePage() {
           toast.success(t('saveSuccess'))
           // Editing an approved profile sends it back to the office for review.
           if (offices?.[0]?.reviewStatus === 'Approved') warnAfterHours()
+          afterSave?.()
         },
       },
     )
